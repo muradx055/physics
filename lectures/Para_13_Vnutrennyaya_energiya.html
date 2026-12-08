@@ -96,6 +96,21 @@ footer{margin-top:26px;font-size:calc(13px * var(--font-scale));color:#7e8ebd}
 .balance-control output{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:360px){.balance-lab .balance-control{grid-template-columns:2.15em minmax(54px,1fr) 2.65em 4.5em;gap:4px}}
 @media(max-width:480px){.canvas-wrap{padding:3px}}
+
+/* Visual hierarchy: mandatory theory and supporting explanations */
+section > .def, section > .theory, section > .theory-list {
+  color:#f1f5ff; font-size:calc(18px * var(--font-scale)); font-weight:650; line-height:1.45;
+}
+section > .theory-law {
+  background:#151d3a; border-left:5px solid #5b82ff; border-radius:12px; padding:12px 14px; margin:12px 0;
+}
+section > .formula-note, section > .illustrative-note {
+  font-size:calc(14px * var(--font-scale)); font-weight:400; line-height:1.45; color:#b4c3df; margin:7px 0 10px;
+}
+.formula .leg {font-size:calc(14px * var(--font-scale)); color:#b4c3df; font-weight:500; line-height:1.4}
+section > .theory-list {margin:4px 0 10px; padding-left:25px}
+section > .theory-intro {margin-bottom:5px}
+section > .key {font-size:calc(16px * var(--font-scale)); font-weight:650; line-height:1.45}
 </style>
 </head>
 <body>
@@ -126,7 +141,7 @@ footer{margin-top:26px;font-size:calc(13px * var(--font-scale));color:#7e8ebd}
     <h2><span class="n">1</span>Внутренняя энергия</h2>
     <p class="def">Внутренняя энергия тела — сумма кинетической энергии теплового движения всех его частиц и потенциальной энергии их взаимодействия.</p>
     <div class="formula"><span class="big">U = Eк + Eп</span></div>
-    <p>U — внутренняя энергия; Eк — суммарная кинетическая энергия частиц; Eп — суммарная потенциальная энергия взаимодействия частиц. Все величины измеряются в Дж.</p>
+    <p class="formula-note">U — внутренняя энергия; Eк — суммарная кинетическая энергия частиц; Eп — суммарная потенциальная энергия взаимодействия частиц. Все величины измеряются в Дж.</p>
 
     <div class="demo">
       <h3>Наглядная демонстрация</h3>
@@ -152,16 +167,16 @@ footer{margin-top:26px;font-size:calc(13px * var(--font-scale));color:#7e8ebd}
 
   <section id="s2">
     <h2><span class="n">2</span>Способы изменения внутренней энергии</h2>
-    <p>Внутреннюю энергию тела можно изменить двумя способами:</p>
-    <ol>
+    <p class="theory theory-intro">Внутреннюю энергию тела можно изменить двумя способами:</p>
+    <ol class="theory-list">
       <li><b>Совершением работы.</b></li>
       <li><b>Теплопередачей.</b></li>
     </ol>
-    <p>Холодные руки можно согреть, потирая ладони друг о друга (работа), или подышав на них тёплым воздухом (теплопередача).</p>
+    <p class="illustrative-note">Холодные руки можно согреть, потирая ладони друг о друга (работа), или подышав на них тёплым воздухом (теплопередача).</p>
     <h3 class="method-heading">1. Работа</h3>
     <p class="def"><b>Механическая работа (A).</b> При сжатии газ получает энергию за счёт работы внешних сил, при расширении с совершением работы — отдаёт её.</p>
     <div class="formula"><span class="big">A = pΔV</span><div class="leg">При постоянном внешнем давлении.</div></div>
-    <p>Здесь A — величина работы (Дж), p — внешнее давление (Па), ΔV — величина изменения объёма (м³). Для расчёта величины работы берём ΔV = |V₂ − V₁|. Вид работы и знак определяем по схеме баланса.</p>
+    <p class="formula-note">Здесь A — величина работы (Дж), p — внешнее давление (Па), ΔV — величина изменения объёма (м³). Для расчёта величины работы берём ΔV = |V₂ − V₁|. Вид работы и знак определяем по схеме баланса.</p>
 
     <div class="demo">
       <h3>Лабораторный цилиндр с поршнем</h3>
@@ -189,15 +204,15 @@ A = 100 000 · 0,003 = 300 Дж.</p>
 
     <h3 class="method-heading">2. Теплопередача</h3>
     <p class="def"><b>Теплопередача</b> — передача энергии от более нагретого тела к менее нагретому. Количество теплоты Q показывает, сколько энергии передано при теплопередаче (Дж).</p>
-    <p>Медицинский пример: грелка передаёт энергию телу пациента, холодный компресс забирает её.</p>
+    <p class="illustrative-note">Медицинский пример: грелка передаёт энергию телу пациента, холодный компресс забирает её.</p>
   </section>
 
   <section id="s3">
     <h2><span class="n">3</span>Первый закон термодинамики</h2>
-    <p>Изменение внутренней энергии равно сумме энергии, полученной или отданной при теплопередаче и совершении работы.</p>
+    <p class="theory theory-law">Изменение внутренней энергии равно сумме энергии, полученной или отданной при теплопередаче и совершении работы.</p>
     <div class="formula"><span class="big">ΔU = Q + A</span></div>
-    <p>ΔU — изменение внутренней энергии (Дж). В этой записи Q и A учитываются со знаками: приход энергии — плюс, расход — минус. A здесь означает вклад работы в баланс газа.</p>
-    <p>Авн — работа внешних сил при сжатии; Аг — работа газа при расширении. Их величины берём положительными, знак ставим по стрелке.</p>
+    <p class="formula-note">ΔU — изменение внутренней энергии (Дж). В этой записи Q и A учитываются со знаками: приход энергии — плюс, расход — минус. A здесь означает вклад работы в баланс газа.</p>
+    <p class="formula-note">Авн — работа внешних сил при сжатии; Аг — работа газа при расширении. Их величины берём положительными, знак ставим по стрелке.</p>
 
     <div class="demo balance-lab" id="balanceLab">
 <h3>Баланс внутренней энергии</h3>
