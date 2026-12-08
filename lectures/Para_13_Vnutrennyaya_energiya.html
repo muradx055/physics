@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тема 13. Внутренняя энергия. Первый закон термодинамики</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{--font-scale:1}
+body{margin:0;background:#0d1326;color:#eaf0ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:calc(17px * var(--font-scale));line-height:1.55}
+main{max-width:780px;margin:0 auto;padding:12px 12px 42px}
+a{color:#8fb0ff}
+.topline{display:flex;align-items:center;gap:12px;color:#93a4d1;font-size:calc(12px * var(--font-scale));margin:8px 0 6px}
+.logo{width:54px;height:auto;flex:none;color:#6ea8ff}
+h1{font-size:calc(28px * var(--font-scale));line-height:1.16;margin:8px 0 6px;color:#fff}
+.sub{margin:0 0 12px;color:#9fb0da;font-style:italic}
+.tools{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #29375c;background:#0d1326;margin-bottom:10px}
+.tool-left,.tool-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{font:inherit;border-radius:10px;border:1px solid #3f528c;background:#1c2750;color:#eaf0ff;padding:8px 12px;cursor:pointer}
+button:active{background:#2a3a74}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 18px}
+nav a{text-decoration:none;padding:7px 10px;border-radius:8px;background:#151d3a;border:1px solid #324267;color:#dce7ff;font-size:calc(14px * var(--font-scale))}
+section{scroll-margin-top:84px}
+h2{display:flex;align-items:center;gap:10px;margin:26px 0 12px;padding:9px 12px;border-radius:10px;background:#1d4a7a;color:#fff;font-size:calc(20px * var(--font-scale));line-height:1.22}
+.n{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:50%;background:#fff;color:#1d4a7a;font-weight:800;font-size:calc(16px * var(--font-scale));flex:none}
+p{margin:0 0 12px}
+.def,.example,.demo,.key{background:#151d3a;border-radius:12px;padding:12px 14px;margin:12px 0}
+.def{border-left:5px solid #5b82ff}
+.example{border:1px solid #334366}
+.ex-toggle{padding:0;overflow:hidden}.ex-toggle summary{list-style:none;cursor:pointer;padding:11px 14px;font-weight:800;color:#eaf0ff;display:flex;align-items:center;justify-content:space-between;gap:10px}.ex-toggle summary::-webkit-details-marker{display:none}.ex-toggle summary::after{content:"▾";font-size:0.95em;color:#9fc1ff;transition:transform .18s ease}.ex-toggle[open] summary{border-bottom:1px solid #334366}.ex-toggle[open] summary::after{transform:rotate(180deg)}.ex-body{padding:12px 14px}.ex-body p:first-child{margin-top:0}.ex-body p:last-child{margin-bottom:0}
+.key{display:flex;gap:10px;align-items:flex-start;background:#3a1a22;border:1px solid #b34a58}
+.key:before{content:'!';width:24px;height:24px;border-radius:50%;background:#e0384c;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+.formula{margin:14px 0;padding:12px 14px;border-radius:12px;background:#142348;border-left:5px solid #5b82ff;text-align:center}
+.formula .big{display:block;font-size:calc(30px * var(--font-scale));font-weight:800;color:#fff}
+.formula .leg{margin-top:6px;font-size:calc(15px * var(--font-scale));color:#b9c7ee}
+.answer{color:#a7e8ba;font-weight:700}
+.calc{white-space:pre-line}
+.demo{border:1px solid #34436c;max-width:560px;margin-left:auto;margin-right:auto;padding:12px}
+.demo h3{margin:0 0 10px;font-size:calc(18px * var(--font-scale));color:#fff}
+.selfcheck{position:relative;display:flex;justify-content:center;align-items:center;margin:10px auto;gap:7px;width:max-content;font-weight:800;font-size:1.15em;z-index:6}.selfcheck summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.selfcheck summary::-webkit-details-marker{display:none}.selfcheck .question{display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:5px 12px;border:1px solid #52669b;border-radius:8px;background:#1c2750;color:#eaf0ff}.selfcheck-body{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);width:max-content;max-width:85vw;background:#1c2750;border:1px solid #52669b;border-radius:10px;padding:10px 16px;box-shadow:0 6px 20px #0008;z-index:9}.selfcheck .readout{margin:0;white-space:nowrap}
+.canvas-wrap{background:#111933;border:1px solid #324267;border-radius:14px;padding:8px}
+canvas{display:block;width:100%;height:auto;background:#0d1630;border-radius:12px}
+.controls{margin-top:10px}
+.control{display:block;margin:10px 0}
+.control span{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#d7e2ff;font-weight:600}
+.control output{font-weight:800;color:#fff}
+input[type=range]{width:100%;height:30px;accent-color:#6ea8ff;touch-action:pan-y}
+.preset{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.readout{margin-top:10px;text-align:center;font-size:calc(18px * var(--font-scale));font-weight:800;color:#fff;overflow-wrap:anywhere}
+.readout.small{font-size:calc(15px * var(--font-scale));font-weight:700;color:#c8d7ff}
+.mini{margin-top:9px;font-size:calc(13px * var(--font-scale));color:#aabbe9}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px}
+footer{margin-top:26px;font-size:calc(13px * var(--font-scale));color:#7e8ebd}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){main{padding:10px 8px 28px}h1{font-size:calc(24px * var(--font-scale))}.demo{padding:8px}nav a{font-size:calc(13px * var(--font-scale))}}
+.energy-scale{margin:12px 4px 4px}.energy-key{display:flex;justify-content:space-between;color:#c5d5ef;font-size:.95em}.energy-key span:last-child{color:#d8b8ff}.energy-track{display:flex;overflow:hidden;height:34px;background:#0d152b;border:1px solid #53688e;border-radius:8px}.energy-track>div{flex:none;height:100%;transition:width .12s linear;box-sizing:border-box}.energy-track #ekFill{background:rgba(99,174,255,.35);box-shadow:inset 0 0 0 1px #78b9ff}.energy-track #epFill{background:rgba(193,145,255,.35);box-shadow:inset 0 0 0 1px #d2afff}.energy-track>div[style="width: 0%;"]{box-shadow:none!important}
+/* Embedded balance lab; typography follows the lecture's A+ control. */
+.balance-lab{--s:var(--font-scale);min-width:0}
+.balance-lab svg{display:block;width:100%;height:auto}
+.balance-lab svg text{font-family:system-ui,sans-serif;font-weight:650}
+
+.balance-lab label{display:block;margin:12px 0}
+.balance-lab label span{display:flex;justify-content:space-between;gap:8px}
+.balance-lab output{font-weight:bold}
+.balance-lab input{width:100%;height:28px;accent-color:#7eaaff;touch-action:pan-y}
+.balance-lab .buttons{display:flex;flex-wrap:wrap;gap:7px}
+.balance-lab .result{text-align:center;font-size:1.1em;font-weight:750;margin:12px 0;overflow-wrap:anywhere}
+.balance-lab .note{font-size:.82em;color:#aab8d9;margin-bottom:0}
+.balance-lab .track{fill:none;stroke:#7184a5;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+.balance-lab .inner{fill:none;stroke:#10192d;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.balance-lab .stream{fill:none;stroke-width:9;stroke-linecap:round;stroke-dasharray:0.1 18;stroke-linejoin:round}
+.balance-lab .muted{opacity:.24}
+@media(max-width:420px){.balance-lab button{padding:7px 9px}}
+
+.method-heading{font-size:calc(19px * var(--font-scale));color:#a9caff;margin:22px 0 8px;line-height:1.3}
+.work-stage{position:relative}.work-play{position:absolute;left:12.9%;top:80%;transform:translate(-50%,-50%);width:40px;height:40px;min-width:40px;padding:0;display:grid;place-items:center;border:1px solid #6c89c1;border-radius:9px;background:#1c2750;color:#eaf0ff;touch-action:manipulation}.work-play svg{display:block;width:24px;height:24px;pointer-events:none}.work-play:focus-visible{outline:2px solid #9dc8ff;outline-offset:2px}.work-play:active{background:#304779}
+
+/* Compact work controls: keep the full touch area and visible readings. */
+.work-controls{margin-top:5px}
+.work-controls .control{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(72px,1.4fr) minmax(4.5em,max-content);align-items:center;gap:7px;margin:2px 0;min-height:36px;font-size:.95em;line-height:1.2}
+.work-controls .control>span{display:block;min-width:0;overflow-wrap:normal}
+.work-controls input[type=range]{display:block;width:100%;min-width:0;height:34px;margin:0;touch-action:pan-y}
+.work-controls output{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:360px){.work-controls .control{gap:4px;grid-template-columns:minmax(0,1fr) minmax(68px,1.2fr) minmax(4.4em,max-content)}}
+
+/* Compact signed energy controls; the central mark denotes zero. */
+.balance-controls{margin:4px 0 0;min-width:0}
+.balance-lab .balance-control{display:grid;grid-template-columns:2.5em minmax(64px,1fr) 3em 4.65em;align-items:center;gap:6px;margin:2px 0;min-height:36px;font-size:.95em;line-height:1.15}
+.balance-lab .balance-control>span{display:block;white-space:nowrap;min-width:0;font-weight:700}
+.balance-control .minus{color:#82caff;text-align:right}.balance-control .plus{color:#ffb36b}
+.balance-control sub{font-size:.72em;line-height:0}
+.balance-lab .balance-control .balance-slider{position:relative;display:block;min-width:0;height:36px}
+.balance-lab .balance-control input{display:block;width:100%;min-width:0;height:32px;margin:0;position:relative;z-index:1;touch-action:pan-y}
+.balance-control .zero-tick{position:absolute;left:50%;bottom:0;height:5px;width:1px;background:#aab8d9;pointer-events:none}
+.balance-control output{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:360px){.balance-lab .balance-control{grid-template-columns:2.15em minmax(54px,1fr) 2.65em 4.5em;gap:4px}}
+@media(max-width:480px){.canvas-wrap{padding:3px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="tools">
+    <div class="tool-left"><a href="./">← Все темы</a></div>
+    <div class="tool-right">
+      <button id="fontBtn" type="button">А+ · 100%</button>
+      <button id="animBtn" type="button">Ⅱ Анимации</button>
+    </div>
+  </div>
+
+  <div class="topline">
+    <svg class="logo" viewBox="-80 -68 160 136" role="img" aria-label="МХ"><g fill="none" stroke="currentColor" stroke-width="2.6"><ellipse rx="72" ry="25"/><ellipse rx="72" ry="25" transform="rotate(60)"/><ellipse rx="72" ry="25" transform="rotate(120)"/></g><g fill="currentColor"><circle cx="72" r="6"/><circle cx="72" r="6" transform="rotate(60)"/><circle cx="72" r="6" transform="rotate(120)"/><circle r="31"/></g><text y="9" text-anchor="middle" font-size="25" font-weight="600" fill="#fff" font-family="Segoe UI,Roboto,Arial,sans-serif">МХ</text></svg>
+    <span>Тема 13. Термодинамика · ОУП.06 Физика · Лечебное дело</span>
+  </div>
+
+  <h1>Внутренняя энергия. Первый закон термодинамики</h1>
+  <p class="sub">Конспект лекции · простыми словами</p>
+
+  <nav>
+    <a href="#s1">Внутренняя энергия</a>
+    <a href="#s2">Работа и теплота</a>
+    <a href="#s3">Первый закон</a>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="n">1</span>Внутренняя энергия</h2>
+    <p class="def">Внутренняя энергия тела — сумма кинетической энергии теплового движения всех его частиц и потенциальной энергии их взаимодействия.</p>
+    <div class="formula"><span class="big">U = Eк + Eп</span></div>
+    <p>U — внутренняя энергия; Eк — суммарная кинетическая энергия частиц; Eп — суммарная потенциальная энергия взаимодействия частиц. Все величины измеряются в Дж.</p>
+
+    <div class="demo">
+      <h3>Наглядная демонстрация</h3>
+      <div class="canvas-wrap"><canvas id="energyCanvas" width="520" height="280" aria-label="Лабораторная демонстрация внутренней энергии"></canvas></div>
+      <div class="controls work-controls">
+        <label class="control" for="ek"><span>Энергия Eк</span><input id="ek" aria-label="Кинетическая энергия Eк" type="range" min="0" max="900" step="30" value="450"><output id="ekOut"></output></label>
+        <label class="control" for="ep"><span>Энергия Eп</span><input id="ep" aria-label="Потенциальная энергия Eп" type="range" min="0" max="500" step="20" value="120"><output id="epOut"></output></label>
+      </div>
+      <div class="readout" id="uReadout"></div>
+      <div class="readout small" id="uSum"></div>
+      
+    </div>
+
+    <details class="example ex-toggle">
+      <summary>Пример 1</summary>
+      <div class="ex-body">
+      <p>Пример 1. Кинетическая энергия всех частиц вещества 450 Дж, потенциальная — 120 Дж. Найти U.</p>
+      <p class="calc">U = 450 + 120 = 570 Дж.</p>
+      <p class="answer">Ответ: 570 Дж.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="s2">
+    <h2><span class="n">2</span>Способы изменения внутренней энергии</h2>
+    <p>Внутреннюю энергию тела можно изменить двумя способами:</p>
+    <ol>
+      <li><b>Совершением работы.</b></li>
+      <li><b>Теплопередачей.</b></li>
+    </ol>
+    <p>Холодные руки можно согреть, потирая ладони друг о друга (работа), или подышав на них тёплым воздухом (теплопередача).</p>
+    <h3 class="method-heading">1. Работа</h3>
+    <p class="def"><b>Механическая работа (A).</b> При сжатии газ получает энергию за счёт работы внешних сил, при расширении с совершением работы — отдаёт её.</p>
+    <div class="formula"><span class="big">A = pΔV</span><div class="leg">При постоянном внешнем давлении.</div></div>
+    <p>Здесь A — величина работы (Дж), p — внешнее давление (Па), ΔV — величина изменения объёма (м³). Для расчёта величины работы берём ΔV = |V₂ − V₁|. Вид работы и знак определяем по схеме баланса.</p>
+
+    <div class="demo">
+      <h3>Лабораторный цилиндр с поршнем</h3>
+      <div class="canvas-wrap"><div class="work-stage"><canvas id="workCanvas" width="520" height="390" aria-label="Цилиндр с поршнем и шкалами"></canvas><button id="replayWork" class="work-play" type="button" aria-label="Показать процесс" title="Показать процесс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z" fill="currentColor"/></svg></button></div></div>
+      <div class="controls work-controls">
+        <label class="control" for="v1"><span>Начальный V₁</span><input id="v1" aria-label="Начальный объём V₁" type="range" min="1" max="5" step="0.5" value="5"><output id="v1Out"></output></label>
+        <label class="control" for="v2"><span>Конечный V₂</span><input id="v2" aria-label="Конечный объём V₂" type="range" min="1" max="5" step="0.5" value="2"><output id="v2Out"></output></label>
+        <label class="control" for="pressure"><span>Внешнее p</span><input id="pressure" aria-label="Постоянное внешнее давление p" type="range" min="50" max="200" step="10" value="100"><output id="pOut"></output></label>
+      </div>
+      
+      <details class="selfcheck"><summary aria-label="Показать результат работы">A = <span class="question">?</span></summary><div class="selfcheck-body"><div class="readout" id="workReadout"></div></div></details>
+      <div class="readout small" id="workKind"></div>
+      
+    </div>
+
+    <details class="example ex-toggle">
+      <summary>Пример 2</summary>
+      <div class="ex-body">
+      <p>Пример 2. Газ сжали с 5 до 2 л при постоянном давлении 100 кПа. Найти величину работы.</p>
+      <p class="calc">ΔV = 3 л = 0,003 м³; p = 100 000 Па.
+A = 100 000 · 0,003 = 300 Дж.</p>
+      <p class="answer">Ответ: 300 Дж, работа внешних сил (Авн).</p>
+      </div>
+    </details>
+
+    <h3 class="method-heading">2. Теплопередача</h3>
+    <p class="def"><b>Теплопередача</b> — передача энергии от более нагретого тела к менее нагретому. Количество теплоты Q показывает, сколько энергии передано при теплопередаче (Дж).</p>
+    <p>Медицинский пример: грелка передаёт энергию телу пациента, холодный компресс забирает её.</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="n">3</span>Первый закон термодинамики</h2>
+    <p>Изменение внутренней энергии равно сумме энергии, полученной или отданной при теплопередаче и совершении работы.</p>
+    <div class="formula"><span class="big">ΔU = Q + A</span></div>
+    <p>ΔU — изменение внутренней энергии (Дж). В этой записи Q и A учитываются со знаками: приход энергии — плюс, расход — минус. A здесь означает вклад работы в баланс газа.</p>
+    <p>Авн — работа внешних сил при сжатии; Аг — работа газа при расширении. Их величины берём положительными, знак ставим по стрелке.</p>
+
+    <div class="demo balance-lab" id="balanceLab">
+<h3>Баланс внутренней энергии</h3>
+<svg viewBox="0 0 360 310" role="img" aria-label="Условная ёмкость внутренней энергии с приходом и расходом энергии"><defs>
+<linearGradient id="glass" x1="0" x2="1"><stop stop-color="#c8e4ff" stop-opacity=".18"/><stop offset=".2" stop-color="#16233a" stop-opacity=".18"/><stop offset=".8" stop-color="#16233a" stop-opacity=".08"/><stop offset="1" stop-color="#c8e4ff" stop-opacity=".16"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#88cffb" stop-opacity=".78"/><stop offset="1" stop-color="#2c6d99" stop-opacity=".92"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#5d6f88"/><stop offset=".4" stop-color="#dce6ef"/><stop offset=".7" stop-color="#8ea1bb"/><stop offset="1" stop-color="#43566f"/></linearGradient>
+<clipPath id="tankClip"><rect x="126" y="58" width="108" height="178" rx="12"/></clipPath>
+<marker id="warmArr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffb36b"/></marker>
+<marker id="coldArr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#82caff"/></marker>
+</defs>
+<text x="16" y="18" fill="#ffb36b">ПРИХОД</text><text x="344" y="18" text-anchor="end" fill="#82caff">РАСХОД</text>
+
+<g id="qi"><text x="18" y="58" fill="#ffb36b">+Q</text><text x="18" y="76" fill="#ffce9d" id="qiv"/><g transform="translate(69 32)"><rect x="0" y="10" width="40" height="16" rx="4" fill="#a85d3d" stroke="#d99973"/><rect id="heaterGlow" x="5" y="13" width="30" height="4" rx="2" fill="#f2b48e"/>
+<g id="flame0" transform="translate(10 8)"><path id="flame0o" d="M0 0 C-4 -5 -3 -11 0 -16 C3 -11 4 -5 0 0 Z" fill="#ff8f4f" opacity=".95"/><path id="flame0i" d="M0 -2 C-2 -6 -1.3 -9 0 -12 C1.3 -9 2 -6 0 -2 Z" fill="#ffd266" opacity=".95"/></g>
+<g id="flame1" transform="translate(20 6)"><path id="flame1o" d="M0 0 C-4 -6 -3 -13 0 -19 C3 -13 4 -6 0 0 Z" fill="#ff8f4f" opacity=".95"/><path id="flame1i" d="M0 -2 C-2 -7 -1.4 -11 0 -15 C1.4 -11 2 -7 0 -2 Z" fill="#ffd266" opacity=".95"/></g>
+<g id="flame2" transform="translate(30 8)"><path id="flame2o" d="M0 0 C-4 -5 -3 -11 0 -16 C3 -11 4 -5 0 0 Z" fill="#ff8f4f" opacity=".95"/><path id="flame2i" d="M0 -2 C-2 -6 -1.3 -9 0 -12 C1.3 -9 2 -6 0 -2 Z" fill="#ffd266" opacity=".95"/></g></g><path class="track" d="M54 94 H102 L136 122"/><path class="inner" d="M54 94 H102 L136 122"/><path class="stream" stroke="#ffb36b" d="M54 94 H102 L136 122"/><path d="M60 115H112" stroke="#ffb36b" stroke-width="2" marker-end="url(#warmArr)"/></g>
+
+<g id="ai"><text x="18" y="162" fill="#ffb36b">+Авн</text><text x="18" y="180" fill="#ffce9d" id="aiv"/><path class="track" d="M54 196 H102 L136 220"/><path class="inner" d="M54 196 H102 L136 220"/><path class="stream" stroke="#ffb36b" d="M54 196 H102 L136 220"/></g>
+
+<g id="qo"><text x="344" y="58" text-anchor="end" fill="#82caff">−Q</text><text x="344" y="76" text-anchor="end" fill="#b2ddff" id="qov"/><g transform="translate(251 30)"><rect x="0" y="12" width="28" height="20" rx="4" fill="#b9e1ff" stroke="#e4f5ff"/><rect x="4" y="16" width="20" height="12" rx="2" fill="#d9efff" stroke="#f1fbff"/><g id="iceFlake"><path d="M14 -1V11 M8 5H20 M9 0L19 10 M19 0L9 10" stroke="#8ecbff" stroke-width="1.8" stroke-linecap="round"/></g><path id="iceShine" d="M6 17L10 15 M19 28L23 24" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".45"/></g><path class="track" d="M224 122 L258 94 H306"/><path class="inner" d="M224 122 L258 94 H306"/><path class="stream" stroke="#82caff" d="M224 122 L258 94 H306"/><path d="M250 116H302" stroke="#82caff" stroke-width="2" marker-end="url(#coldArr)"/></g>
+
+<g id="ao"><text x="344" y="162" text-anchor="end" fill="#82caff">−Аг</text><text x="344" y="180" text-anchor="end" fill="#b2ddff" id="aov"/><path class="track" d="M224 220 L258 196 H306"/><path class="inner" d="M224 220 L258 196 H306"/><path class="stream" stroke="#82caff" d="M224 220 L258 196 H306"/></g>
+
+<rect x="120" y="52" width="120" height="190" rx="17" fill="#101a2d" stroke="#b7c9de" stroke-width="2"/>
+<g clip-path="url(#tankClip)"><rect x="126" y="58" width="108" height="178" fill="url(#glass)"/><path id="liquid" fill="url(#water)"/><path id="surface" fill="none" stroke="#b6ebff" stroke-width="2"/><g id="bubbles" fill="#d6f3ff" opacity=".45"/><path d="M133 68V226" stroke="#d7eaff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></g>
+<rect x="118" y="48" width="124" height="12" rx="4" fill="url(#metal)"/><rect x="118" y="236" width="124" height="10" rx="4" fill="url(#metal)"/>
+<path d="M127 147H233" stroke="#e1edff" stroke-dasharray="5 5" opacity=".8"/>
+<text x="180" y="86" text-anchor="middle" fill="#ffffff" class="big" data-font-base="24">U</text>
+<text x="180" y="121" text-anchor="middle" fill="#e2edff" data-font-base="12"><tspan x="180">Начальный</tspan><tspan x="180" dy="1.15em">уровень</tspan></text>
+<text x="180" y="274" text-anchor="middle" fill="#fff" class="big" data-font-base="22" id="delta"/>
+
+<g id="leftPiston" transform="translate(36 236)"><rect x="0" y="0" width="26" height="30" rx="3" fill="#18233d" stroke="#93a9cb"/><rect id="lpGas" x="2" y="14" width="22" height="14" rx="1" fill="#427da9" opacity=".55"/><g id="lpParticles" fill="#a8d5ff" opacity=".9"><circle r=".85" cx="5" cy="15"/><circle r=".85" cx="10" cy="15"/><circle r=".85" cx="15" cy="15"/><circle r=".85" cx="20" cy="15"/><circle r=".85" cx="7" cy="15"/><circle r=".85" cx="18" cy="15"/></g><g id="lpAssembly" transform="translate(0 10)"><rect x="2" y="0" width="22" height="4" rx="1.5" fill="url(#metal)" stroke="#c5d4e5" stroke-width=".45"/><rect x="11.5" y="-6" width="3" height="6" rx=".6" fill="url(#metal)"/><rect x="7" y="-8" width="12" height="2.5" rx="1" fill="url(#metal)"/></g><path id="lpArrow" d="M34 5V25" stroke="#ffce9d" stroke-width="2.5" marker-end="url(#warmArr)"/></g>
+<g id="rightPiston" transform="translate(298 236)"><rect x="0" y="0" width="26" height="30" rx="3" fill="#18233d" stroke="#93a9cb"/><rect id="rpGas" x="2" y="25" width="22" height="3" rx="1" fill="#427da9" opacity=".55"/><g id="rpParticles" fill="#a8d5ff" opacity=".9"><circle r=".85" cx="5" cy="26"/><circle r=".85" cx="10" cy="26"/><circle r=".85" cx="15" cy="26"/><circle r=".85" cx="20" cy="26"/><circle r=".85" cx="7" cy="26"/><circle r=".85" cx="18" cy="26"/></g><g id="rpAssembly" transform="translate(0 21)"><rect x="2" y="0" width="22" height="4" rx="1.5" fill="url(#metal)" stroke="#c5d4e5" stroke-width=".45"/><rect x="11.5" y="-6" width="3" height="6" rx=".6" fill="url(#metal)"/><rect x="7" y="-8" width="12" height="2.5" rx="1" fill="url(#metal)"/></g><path id="rpArrow" d="M-8 25V5" stroke="#b6ddff" stroke-width="2.5" marker-end="url(#coldArr)"/></g>
+<text x="56" y="295" text-anchor="middle" fill="#cfe0ff" data-font-base="13">сжатие</text><text x="306" y="295" text-anchor="middle" fill="#cfe0ff" data-font-base="13">расширение</text>
+</svg><div class="balance-controls"><label class="balance-control"><span class="minus" title="Отдача теплоты">−Q</span><span class="balance-slider"><input id="q" aria-label="Количество теплоты: отдача или получение" type="range" min="-500" max="500" step="50" value="0"><i class="zero-tick" aria-hidden="true"></i></span><span class="plus" title="Получение теплоты">+Q</span><output id="qval" for="q"></output></label><label class="balance-control"><span class="minus" title="Расширение: работа газа">−А<sub>г</sub></span><span class="balance-slider"><input id="a" aria-label="Работа: расширение или сжатие" type="range" min="-500" max="500" step="50" value="0"><i class="zero-tick" aria-hidden="true"></i></span><span class="plus" title="Сжатие: работа внешних сил">+А<sub>вн</sub></span><output id="aval" for="a"></output></label></div><div class="result" id="formula"></div><div class="result" id="conclusion"></div><div class="buttons"><button id="play">▶ Повторить</button><button id="pause">Ⅱ Пауза</button><button data-q="500" data-a="200">Пример 3</button><button data-q="500" data-a="-200">Пример 4</button><button data-q="-500" data-a="-200">Пример 5</button><button data-q="500" data-a="200">Пример 6</button><button data-q="300" data-a="-300">Баланс 0</button><button data-q="0" data-a="0">Сброс</button></div>
+</div>
+
+    <details class="example ex-toggle">
+      <summary>Пример 3</summary>
+      <div class="ex-body">
+      <p>Пример 3. Газ получил 500 Дж теплоты. При сжатии над ним совершили работу 200 Дж. Найти ΔU.</p>
+      <p class="calc">ΔU = +Q + Авн = 500 + 200 = 700 Дж.</p>
+      <p class="answer">Ответ: U увеличилась на 700 Дж.</p>
+      </div>
+    </details>
+
+    <details class="example ex-toggle">
+      <summary>Пример 4</summary>
+      <div class="ex-body">
+      <p>Пример 4. Газ получил 500 Дж теплоты и при расширении совершил работу 200 Дж. Найти ΔU.</p>
+      <p class="calc">ΔU = +Q − Аг = 500 − 200 = 300 Дж.</p>
+      <p class="answer">Ответ: U увеличилась на 300 Дж.</p>
+      </div>
+    </details>
+
+    <details class="example ex-toggle">
+      <summary>Пример 5</summary>
+      <div class="ex-body">
+      <p>Пример 5. Газ отдал 500 Дж теплоты и при расширении совершил работу 200 Дж. Найти ΔU.</p>
+      <p class="calc">ΔU = −Q − Аг = −500 − 200 = −700 Дж.</p>
+      <p class="answer">Ответ: U уменьшилась на 700 Дж.</p>
+      </div>
+    </details>
+
+    <details class="example ex-toggle">
+      <summary>Пример 6</summary>
+      <div class="ex-body">
+      <p>Пример 6. При сжатии газ получил за счёт работы 200 Дж. Его внутренняя энергия увеличилась на 700 Дж. Сколько теплоты получил газ?</p>
+      <p class="calc">Q = ΔU − Авн = 700 − 200 = 500 Дж.</p>
+      <p class="answer">Ответ: 500 Дж.</p>
+      </div>
+    </details>
+
+    <div class="key"><div>Главное: стрелка внутрь — прибавляем, стрелка наружу — вычитаем. Сжатие и расширение сами по себе не определяют итоговое изменение U: учитываем также теплопередачу.</div></div>
+  </section>
+
+  <footer>Авторская разработка Мурада Магомедова.</footer>
+</main>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const state={paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
+const fontLevels=[100,110,120], saved=(()=>{try{return Number(localStorage.getItem('mx.lecture.font')||100)}catch(e){return 100}})(); let font=fontLevels.includes(saved)?saved:100;
+function applyFont(){document.documentElement.style.setProperty('--font-scale',font/100);$('fontBtn').textContent='А+ · '+font+'%'; document.querySelectorAll('#balanceLab svg text').forEach(el=>{const base=Number(el.dataset.fontBase||15);el.style.fontSize=(base*font/100)+'px';}); try{localStorage.setItem('mx.lecture.font',font)}catch(e){}}
+$('fontBtn').onclick=()=>{font=font===120?100:font+10;applyFont()}; applyFont();
+function syncAnimBtn(){$('animBtn').textContent=state.paused?'▶ Анимации':'Ⅱ Анимации';$('pause').textContent=state.paused?'▶ Продолжить':'Ⅱ Пауза'}; syncAnimBtn(); $('animBtn').onclick=()=>{state.paused=!state.paused; syncAnimBtn()};
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
+const signed=n=>n<0?'−'+fmt(-n):'+'+fmt(n);
+function setupCanvas(c){const ctx=c.getContext('2d'),w=Number(c.getAttribute('width')),h=Number(c.getAttribute('height')); function resize(){const cw=c.getBoundingClientRect().width||w,d=Math.max(2,window.devicePixelRatio||1); c.style.aspectRatio=w+'/'+h; c.style.height='auto';c.width=Math.round(cw*d);c.height=Math.round(cw*d*h/w);ctx.setTransform(c.width/w,0,0,c.height/h,0,0);} resize();addEventListener('resize',resize);return {c,ctx,w,h,resize};}
+function drawRoundRect(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r); if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}}
+function drawGauge(ctx,x,y,r,val,max,label,color){ctx.save();ctx.translate(x,y);ctx.lineWidth=2; ctx.strokeStyle='#7f93c8'; ctx.fillStyle='#101a35'; ctx.beginPath(); ctx.arc(0,0,r,Math.PI*.82,Math.PI*2.18); ctx.stroke(); ctx.beginPath(); ctx.arc(0,0,r-8,0,Math.PI*2); ctx.fill(); const a0=Math.PI*.82,a1=Math.PI*2.18; for(let i=0;i<=5;i++){let a=a0+(a1-a0)*i/5; let x1=Math.cos(a)*(r-4), y1=Math.sin(a)*(r-4), x2=Math.cos(a)*(r-14), y2=Math.sin(a)*(r-14); ctx.strokeStyle='#7f93c8'; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();}
+ const ang=a0+(a1-a0)*(val/max); ctx.strokeStyle=color; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(ang)*(r-18),Math.sin(ang)*(r-18)); ctx.stroke(); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,0,4,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#cfe0ff'; ctx.font='700 '+(18*font/100)+'px system-ui'; ctx.textAlign='center'; ctx.fillText(label,0,r+40); ctx.fillStyle=color; ctx.font='700 '+(17*font/100)+'px system-ui'; ctx.fillText(fmt(val)+' Дж',0,r+17); ctx.restore(); }
+ function makeParticles(count){return Array.from({length:count},(_,i)=>{const a=i*2.29; return {x:Math.random(),y:Math.random(),dx:Math.cos(a),dy:Math.sin(a),flash:0};});}
+ function moveParticles(ps,box,speed,dt){for(const p of ps){p.x+=p.dx*speed*dt/box.w; p.y+=p.dy*speed*dt/box.h; if(p.x<0||p.x>1){p.x=clamp(p.x,0,1);p.dx*=-1;p.flash=1;} if(p.y<0||p.y>1){p.y=clamp(p.y,0,1);p.dy*=-1;p.flash=1;} p.flash=Math.max(0,p.flash-dt*3);}}
+
+ // Demo 1
+ const energyCv=setupCanvas($('energyCanvas')); const energyParticles=makeParticles(26);
+ function updateEnergyText(){const ek=+$('ek').value, ep=+$('ep').value; $('ekOut').textContent=fmt(ek)+' Дж'; $('epOut').textContent=fmt(ep)+' Дж'; $('uReadout').textContent='U = '+fmt(ek+ep)+' Дж'; $('uSum').textContent=fmt(ek)+' + '+fmt(ep)+' = '+fmt(ek+ep)+' Дж';}
+ ['ek','ep'].forEach(id=>$(id).addEventListener('input',updateEnergyText)); updateEnergyText();
+ function renderEnergy(dt){const {ctx,w,h}=energyCv; ctx.clearRect(0,0,w,h); ctx.fillStyle='#0d1630'; ctx.fillRect(0,0,w,h);
+ const vessel={x:15,y:34,w:239,h:164};
+ drawRoundRect(ctx,vessel.x,vessel.y,vessel.w,vessel.h,16,'#0c1530','#6d82b8');
+ drawRoundRect(ctx,vessel.x+8,vessel.y+8,vessel.w-16,vessel.h-16,12,'rgba(89,132,193,0.12)','rgba(156,190,255,0.25)');
+ // Translucent stacked energy scale inside the vessel (not spatial separation of energy).
+ const kVal=+$('ek').value,pVal=+$('ep').value;
+ const ix=vessel.x+9,iy=vessel.y+9,iw=vessel.w-18,ih=vessel.h-18;
+ const kw=iw*kVal/1400,pw=iw*pVal/1400;
+ ctx.save(); drawRoundRect(ctx,ix,iy,iw,ih,11,null,null);ctx.clip();
+ ctx.fillStyle='rgba(75,151,232,0.22)';ctx.fillRect(ix,iy,kw,ih);
+ ctx.fillStyle='rgba(185,133,235,0.22)';ctx.fillRect(ix+kw,iy,pw,ih);
+ if(kVal>0&&pVal>0){ctx.strokeStyle='rgba(195,210,255,.50)';ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(ix+kw,iy);ctx.lineTo(ix+kw,iy+ih);ctx.stroke();}ctx.restore();
+ ctx.save();ctx.font='700 '+(20*font/100)+'px system-ui';ctx.textAlign='center';
+ ctx.fillStyle='#85bfff';ctx.fillText('Eк',vessel.x+vessel.w*.25,25);
+ ctx.fillStyle='#c9a7f4';ctx.fillText('Eп',vessel.x+vessel.w*.75,25);ctx.restore();
+ // thermometer
+ ctx.fillStyle='#18254c'; drawRoundRect(ctx,269,36,28,144,12,'#132044','#7084b5');
+ const ek=+$('ek').value, ep=+$('ep').value; const fillH=120*(ek/900); drawRoundRect(ctx,280,50+(120-fillH),6,fillH,3,'#ff9966'); ctx.beginPath(); ctx.arc(283,178,12,0,Math.PI*2); ctx.fillStyle='#ff9966'; ctx.fill(); ctx.fillStyle='#cfe0ff'; ctx.font='700 '+(19*font/100)+'px system-ui'; ctx.textAlign='center'; ctx.fillText('T',283,27);
+ if(!state.paused) moveParticles(energyParticles,{w:vessel.w-26,h:vessel.h-26},3.8*Math.sqrt(ek),dt);
+ // interaction lines
+ const intensity=ep/500;
+ for(let i=0;i<energyParticles.length;i++){
+   for(let j=i+1;j<energyParticles.length;j++){
+     const a=energyParticles[i],b=energyParticles[j]; const dx=(a.x-b.x)*(vessel.w-34), dy=(a.y-b.y)*(vessel.h-34), d=Math.hypot(dx,dy); if(d<52 && intensity>0){ctx.strokeStyle='rgba(215,182,255,'+((0.8*intensity)*(0.6+0.4*(1-d/52)))+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(vessel.x+17+a.x*(vessel.w-34),vessel.y+17+a.y*(vessel.h-34)); ctx.lineTo(vessel.x+17+b.x*(vessel.w-34),vessel.y+17+b.y*(vessel.h-34)); ctx.stroke();}
+   }
+ }
+ for(const p of energyParticles){ const px=vessel.x+17+p.x*(vessel.w-34), py=vessel.y+17+p.y*(vessel.h-34); ctx.beginPath(); ctx.fillStyle=p.flash?`rgba(255,240,180,${0.5+0.5*p.flash})`:'#9fd0ff'; ctx.arc(px,py,4,0,Math.PI*2); ctx.fill(); }
+ ctx.fillStyle='#cfe0ff'; ctx.font='700 '+(18*font/100)+'px system-ui'; ctx.textAlign='center';ctx.fillText('учебный сосуд',134.5,224);
+ drawGauge(ctx,357,78,40,ek,900,'Eк','#6fb2ff');
+ drawGauge(ctx,465,78,40,ep,500,'Eп','#c191ff');
+ // display
+ drawRoundRect(ctx,309,172,198,70,10,'#0f1a33','#7084b5'); ctx.fillStyle='#8df4b0'; ctx.font='700 '+(30*font/100)+'px monospace'; ctx.textAlign='center'; ctx.fillText('U = '+fmt(ek+ep),408,204); ctx.font='700 '+(18*font/100)+'px system-ui'; ctx.fillStyle='#cfe0ff'; ctx.fillText('Дж',408,230); ctx.textAlign='left';
+ }
+
+ // Demo 2
+ const workCv=setupCanvas($('workCanvas')); const workParticles=makeParticles(28);
+ const workState={progress:0,animating:false};
+ function updateWorkText(){const v1=+$('v1').value,v2=+$('v2').value,p=+$('pressure').value; $('v1Out').textContent=fmt(v1)+' л'; $('v2Out').textContent=fmt(v2)+' л'; $('pOut').textContent=fmt(p)+' кПа'; const d=Math.abs(v2-v1), A=p*d; $('workReadout').textContent='A = '+fmt(A)+' Дж'; $('workKind').textContent=v2<v1?'Идёт сжатие: работа внешних сил (Авн)':v2>v1?'Идёт расширение: работу совершает газ (Аг)':'Объём не изменился: работа равна нулю';}
+ ['v1','v2','pressure'].forEach(id=>$(id).addEventListener('input',()=>{updateWorkText(); workState.progress=0; workState.animating=false;})); updateWorkText(); $('replayWork').onclick=()=>{workState.progress=0; workState.animating=true;};
+ function drawMetalPiston(ctx,x,y,w,alpha=1){ctx.save(); ctx.globalAlpha=alpha; drawRoundRect(ctx,x,y,w,12,5,'#dce5f4','#eef4ff'); ctx.fillStyle='#f6fbff'; ctx.fillRect(x+6,y+1,w-12,2); ctx.fillStyle='#b5c0d3'; ctx.fillRect(x+6,y+4,w-12,3); ctx.fillStyle='#8e9cb4'; ctx.fillRect(x+8,y+8,w-16,2); ctx.restore();}
+ function renderWork(dt){const {ctx,w,h}=workCv;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0d1630';ctx.fillRect(0,0,w,h);
+const v1=+$('v1').value,v2=+$('v2').value,p=+$('pressure').value;
+if(workState.animating&&!state.paused){workState.progress=Math.min(1,workState.progress+dt/2.2);if(workState.progress===1)workState.animating=false;}
+const t=workState.progress,v=v1+(v2-v1)*t*t*(3-2*t), L=172,R=330,B=325, H=52, Y=v=>B-v*H, y=Y(v),g=Y(v2),start=Y(v1),sc=font/100;
+function txt(str,x,y,size=13,color='#eaf0ff',align='left'){ctx.font='700 '+size*sc+'px system-ui';ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(str,x,y);}
+// glass cylinder, gas below real piston only
+const glass=ctx.createLinearGradient(L,0,R,0);glass.addColorStop(0,'#5274a244');glass.addColorStop(.15,'#99c5ef18');glass.addColorStop(.85,'#99c5ef08');glass.addColorStop(1,'#5274a255');ctx.fillStyle=glass;ctx.fillRect(L,40,R-L,B-40);
+ctx.fillStyle='#244e75';ctx.fillRect(L+5,y,R-L-10,B-y);if(!state.paused)moveParticles(workParticles,{w:R-L-20,h:Math.max(1,B-y-10)},48,dt);for(const pt of workParticles){ctx.beginPath();ctx.fillStyle='#a8d5ff';ctx.arc(L+10+pt.x*(R-L-20),y+5+pt.y*(B-y-10),3,0,7);ctx.fill();}
+ctx.strokeStyle='#8fa9cf';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(L,40);ctx.lineTo(L,B);ctx.lineTo(R,B);ctx.lineTo(R,40);ctx.stroke();drawRoundRect(ctx,L-9,B,R-L+18,13,5,'#52657e','#9aacc4');
+// full piston assembly: plate, fixed length shaft and grip
+function assembly(py,ghost){const x=(L+R)/2;ctx.save();if(ghost){ctx.strokeStyle='#d5e5ff';ctx.lineWidth=1.8;ctx.setLineDash([6,5]);ctx.globalAlpha=.85;ctx.strokeRect(L+5,py-12,R-L-10,12);ctx.strokeRect(x-5,py-49,10,37);ctx.strokeRect(x-29,py-60,58,11);}else{const metal=ctx.createLinearGradient(0,py-12,0,py);metal.addColorStop(0,'#f4f8ff');metal.addColorStop(.4,'#a4b2c7');metal.addColorStop(1,'#52637a');drawRoundRect(ctx,L+5,py-12,R-L-10,12,3,metal,'#d7e1ef');const rod=ctx.createLinearGradient(x-6,0,x+6,0);rod.addColorStop(0,'#61748d');rod.addColorStop(.45,'#f0f5ff');rod.addColorStop(1,'#8a9bb2');ctx.fillStyle=rod;ctx.fillRect(x-6,py-49,12,37);drawRoundRect(ctx,x-29,py-60,58,11,4,'#b2bfd2','#e1e9f4');}ctx.restore();}
+if(Math.abs(y-g)>1)assembly(g,true);assembly(y,false);
+// volume labels and planned travel
+const close=Math.abs(start-g)<28*sc;txt('V₁ = '+fmt(v1)+' л',R+12,start+(close?14*sc:0),17);txt('V₂ = '+fmt(v2)+' л',R+12,g+(close?-14*sc:0),17,'#b6c8e8');
+if(Math.abs(start-g)>10){const x=R+152,dir=Math.sign(g-start),col=dir>0?'#ffbe83':'#8ecbff';ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x,start);ctx.lineTo(x,g);ctx.lineTo(x-5,g-dir*8);ctx.moveTo(x,g);ctx.lineTo(x+5,g-dir*8);ctx.stroke();}
+// signed work contribution, separate from travel arrow
+txt(v2<v1?'+Авн':v2>v1?'−Аг':'A = 0',421,36,29,v2<v1?'#ffbe83':v2>v1?'#8ecbff':'#cfe0ff','center');
+// scale
+for(let i=1;i<=5;i++){let yy=Y(i);ctx.strokeStyle='#8fa9cf';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L-10,yy);ctx.lineTo(L-2,yy);ctx.stroke();txt(i+' л',L-15,yy+5,16,'#cfe0ff','right');}
+// external pressure dial
+ctx.save();ctx.translate(67,130);ctx.fillStyle='#76849b';ctx.beginPath();ctx.arc(0,0,52,0,7);ctx.fill();ctx.fillStyle='#132039';ctx.beginPath();ctx.arc(0,0,47,0,7);ctx.fill();for(let i=0;i<=6;i++){let a=Math.PI*.75+Math.PI*1.5*i/6;ctx.strokeStyle='#d5e1f4';ctx.beginPath();ctx.moveTo(Math.cos(a)*36,Math.sin(a)*36);ctx.lineTo(Math.cos(a)*43,Math.sin(a)*43);ctx.stroke();}let a=Math.PI*.75+Math.PI*1.5*(p-50)/150;ctx.strokeStyle='#ffbe83';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*33,Math.sin(a)*33);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,4,0,7);ctx.fill();ctx.restore();txt('p внеш.',67,199,18,'#cfe0ff','center');txt(fmt(p)+' кПа',67,225,18,'#ffbe83','center');txt('V = '+fmt(v)+' л',251,368,22,'#fff','center');}
+
+// Demo 3: embedded energy balance (v10)
+ function initBalanceLab(){
+
+'use strict';
+const $=id=>document.getElementById(id);
+let progress=1,phase=0,last=0,from=0,shown=0,target=0;
+let lpY=10,rpY=21,lpFrom=10,rpFrom=21;
+const signed=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+const streams=['qi','ai','qo','ao'];
+const dots=[];
+for(let i=0;i<12;i++){let c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',1.5+i%3);$('bubbles').append(c);dots.push(c)}
+function update(replay=false){
+  const q=+$('q').value,a=+$('a').value; target=q+a; from=replay?0:shown; lpFrom=replay?10:lpY; rpFrom=replay?21:rpY; progress=0;
+  $('qval').textContent=signed(q)+' Дж'; $('aval').textContent=signed(a)+' Дж';
+  $('formula').textContent='ΔU = ('+signed(q)+') + ('+signed(a)+') = '+signed(target)+' Дж';
+  $('delta').textContent='ΔU = '+signed(target)+' Дж';
+  $('conclusion').textContent=target>0?'Внутренняя энергия увеличилась':target<0?'Внутренняя энергия уменьшилась':'Внутренняя энергия не изменилась';
+  $('conclusion').style.color=target>0?'#ffbf87':target<0?'#8ecbff':'#a7e8ba';
+  [Math.max(q,0),Math.max(a,0),Math.max(-q,0),Math.max(-a,0)].forEach((v,i)=>{let g=$(streams[i]);g.classList.toggle('muted',!v);g.dataset.amount=v;g.querySelector('.stream').style.visibility=v?'visible':'hidden';$(streams[i]+'v').textContent=v?v+' Дж':''});
+}
+['q','a'].forEach(id=>$(id).oninput=()=>update());
+$('balanceLab').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.q;$('a').value=b.dataset.a;update(true)});
+$('play').onclick=()=>{state.paused=false;syncAnimBtn();update(true)};
+$('pause').onclick=()=>{state.paused=!state.paused;syncAnimBtn()};
+function setPiston(a, phase){
+  const press=Math.max(0,a)/500, expand=Math.max(0,-a)/500;
+  const ease=1-Math.pow(1-progress,3);
+  lpY=lpFrom+(10+11*press-lpFrom)*ease;
+  rpY=rpFrom+(21-11*expand-rpFrom)*ease;
+  for(const [id,y] of [['lp',lpY],['rp',rpY]]){
+    $(id+'Assembly').setAttribute('transform',`translate(0 ${y})`);
+    $(id+'Gas').setAttribute('y',y+4);
+    $(id+'Gas').setAttribute('height',28-y-4);
+    [...$(id+'Particles').children].forEach((c,i)=>{
+      const f=((i*.37+phase*.18)%1+1)%1;
+      c.setAttribute('cy',y+5+f*Math.max(0,22-y));
+      c.setAttribute('cx',4+18*(.5+.45*Math.sin(i*2.39+phase*(i%2?1:-1))));
+    });
+  }
+  $('lpArrow').style.opacity=press?1:.18;
+  $('rpArrow').style.opacity=expand?1:.18;
+}
+function animateThermal(q,phase){
+  const hot=Math.max(0,q)/500, cold=Math.max(0,-q)/500;
+  for(let i=0;i<3;i++){
+    const t=phase*(3+hot*5)+i*0.9;
+    const scaleY=hot?(0.8+0.55*(0.5+0.5*Math.sin(t))):0.65;
+    const scaleX=hot?(0.9+0.18*(0.5+0.5*Math.cos(t*1.2))):0.9;
+    const sway=hot?(Math.sin(t*1.3)*1.6):0;
+    const rise=hot?(Math.cos(t)*1.8):0;
+    $('flame'+i).setAttribute('transform',`translate(${10+i*10+sway} ${8+rise}) scale(${scaleX} ${scaleY})`);
+    $('flame'+i+'o').style.opacity=hot?String(0.72+0.22*(0.5+0.5*Math.sin(t+0.5))):'.45';
+    $('flame'+i+'i').style.opacity=hot?String(0.74+0.22*(0.5+0.5*Math.cos(t+0.8))):'.48';
+  }
+  $('heaterGlow').style.opacity=hot?String(.55+.45*(.5+.5*Math.sin(phase*6))):'.7';
+  $('iceFlake').setAttribute('transform',`rotate(${cold?phase*(38+80*cold)%360:0} 14 5)`);
+  $('iceShine').style.opacity=cold?String(.3+.7*(.5+.5*Math.sin(phase*5))):'.45';
+}
+function frame(t){
+  let dt=Math.min(.05,(t-last)/1000||0); last=t; const q=+$('q').value,a=+$('a').value;
+  if(!state.paused){ progress=Math.min(1,progress+dt/1.6); phase+=dt; shown=from+(target-from)*(1-Math.pow(1-progress,3)); }
+  let y=147-shown/1000*68; let wave=progress<1?2:0; let z=Math.sin(phase*5)*wave;
+  let curve=`M126 ${y} Q153 ${y+z*2} 180 ${y} T234 ${y}`;
+  $('liquid').setAttribute('d',curve+' V236 H126 Z'); $('surface').setAttribute('d',curve);
+  dots.forEach((c,i)=>{c.setAttribute('cx',134+(i*21)%92); c.setAttribute('cy',y+6+(((i*17-phase*12)%(Math.max(1,228-y))+Math.max(1,228-y))%Math.max(1,228-y))); c.style.opacity=progress<1?'.4':'0'});
+  streams.forEach(id=>{let g=$(id),v=+g.dataset.amount; g.querySelector('.stream').style.strokeDashoffset=-(phase*(20+v/8)); g.querySelector('.stream').style.opacity=progress<1?'1':'.48'});
+  setPiston(a, phase);
+  animateThermal(q,phase);
+  requestAnimationFrame(frame);
+}
+update(); requestAnimationFrame(frame);
+
+}
+ initBalanceLab();
+ const renders=[renderEnergy,renderWork];
+ let last=0; function frame(ts){const dt=Math.min(0.04,((ts-last)||16)/1000); last=ts; renders.forEach(fn=>fn(state.paused?0:dt)); requestAnimationFrame(frame);} requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
