@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf6fb"><title>Тема 15. Испарение и кипение</title>
+<style>
+*{box-sizing:border-box} :root{--s:1;--bg:#0d1326;--panel:#151d3a;--muted:#b4c3df;--warm:#ffba7d;--cold:#86cfff;--green:#99e5b3}html{-webkit-text-size-adjust:100%;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:#eaf0ff;font:calc(17px * var(--s))/1.48 system-ui,-apple-system,'Segoe UI',sans-serif}main{max-width:780px;margin:auto;padding:10px 12px 32px}.tools{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:6px 0 9px;border-bottom:1px solid #29375c}.tools a{color:#8fbaff;font-size:.85em}button{font:inherit;color:#eaf0ff;border:1px solid #405686;background:#1c294d;border-radius:9px;padding:8px 11px;cursor:pointer;line-height:1.2;touch-action:manipulation}button:active,button[aria-pressed=true]{background:#245980;border-color:#72bddf}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #a4d5ff;outline-offset:3px}.tools button{font-size:.83em;white-space:nowrap}.top{display:flex;align-items:center;gap:9px;color:#99abd3;font-size:.73em;margin:12px 0 5px}.logo{width:46px;color:#6ea8ff;flex:none}h1{font-size:calc(28px * var(--s));line-height:1.15;margin:6px 0 15px;color:#fff}h2{display:flex;align-items:center;gap:9px;background:#1d4a7a;border-radius:10px;padding:9px 11px;margin:20px 0 10px;font-size:calc(20px * var(--s));line-height:1.22}.num{flex:none;background:#fff;color:#1d4a7a;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:.78em;font-weight:800}p{margin:8px 0} .theory{font-size:calc(18px * var(--s));font-weight:650;color:#f1f5ff;line-height:1.45}.def{background:#151d3a;border-left:5px solid #5b82ff;border-radius:10px;padding:10px 12px;margin:10px 0}.note{font-size:calc(14px * var(--s));color:var(--muted);line-height:1.4;margin:6px 0}.quantity{color:#8fbaff;font-weight:750}.unit{color:#efc58d}.formula{background:#142348;border-left:5px solid #5b82ff;border-radius:11px;text-align:center;padding:11px 6px;margin:10px 0;font-size:calc(29px * var(--s));font-weight:800;color:#fff;line-height:1.1;display:flex;align-items:center;justify-content:center;gap:.22em;flex-wrap:wrap}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;align-items:stretch;line-height:1.12;white-space:nowrap}.frac>span:first-child{border-bottom:1.7px solid currentColor;padding:0 .2em .12em}.frac>span:last-child{padding:.12em .2em 0}.demo{max-width:590px;margin:10px auto;background:var(--panel);border:1px solid #34466b;border-radius:13px;padding:10px}.demo h3{margin:0 0 8px;font-size:calc(18px * var(--s));line-height:1.2;color:#fff}.view{background:#0d172b;border:1px solid #33476b;border-radius:11px;overflow:hidden}svg.lab{width:100%;height:auto;display:block}svg.lab text{font-family:system-ui,sans-serif;font-weight:650;fill:#eaf0ff;font-size:calc(13px * var(--s))}svg.lab .small{font-size:calc(11px * var(--s))}svg.lab .big{font-size:calc(17px * var(--s));font-weight:800}svg.lab .warm{fill:var(--warm)}svg.lab .cold{fill:var(--cold)}svg.lab .green{fill:var(--green)}.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0}.row button{font-size:.84em}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.tabs button{font-size:.87em;padding:8px 5px}.phase-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:7px 0}.phase-grid button{padding:7px 2px;font-size:calc(12px * var(--s));overflow-wrap:anywhere;min-width:0}.stage{color:#eaf0ff;font-size:.91em;font-weight:650;text-align:center;min-height:2.9em;margin:5px 0;display:grid;place-items:center}.control{display:grid;grid-template-columns:70px minmax(0,1fr) 91px;align-items:center;gap:7px;margin:7px 0;font-size:.89em}.control output{text-align:right;font-weight:800;white-space:nowrap}.control input{min-width:0;width:100%;height:28px;margin:0;accent-color:#7eaaff;touch-action:pan-y}.results{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 0}.read{background:#101a31;border:1px solid #40557a;border-radius:9px;padding:8px 4px;text-align:center;font-size:.85em}.read strong{display:block;font-size:1.25em;color:var(--green)}.calcline{text-align:center;font-size:.87em;font-weight:650;margin:6px 0;color:#dce7ff}details{border:1px solid #334366;background:#151d3a;border-radius:10px;margin:6px 0}summary{cursor:pointer;list-style:none;padding:9px 11px;font-weight:700;display:flex;justify-content:space-between;gap:6px}summary::-webkit-details-marker{display:none}summary::after{content:'▾';color:#9fc1ff}details[open]>summary::after{content:'▴'}.ex-body{padding:0 11px 10px}.ex-body p{margin:5px 0}.answer{color:#a7e8ba;font-weight:700}.self{border-color:#40557a;margin-top:8px}.self summary{color:#9fc1ff}.hide{display:none!important}.key{border-left:4px solid #e3ae70;background:#32263a;border-radius:9px;padding:9px 11px;font-weight:650}footer{margin-top:22px;color:#8192bf;font-size:.75em}@media(max-width:440px){main{padding:7px 8px 24px}.demo{padding:7px}h1{font-size:calc(25px * var(--s))}h2{font-size:calc(18px * var(--s))}.control{grid-template-columns:54px minmax(0,1fr) 84px;gap:5px}.formula{font-size:calc(24px * var(--s))}}
+.warm-inline{color:var(--warm)}.work-inline{color:var(--green)}
+.parts{margin:4px 0 8px}.parts p{margin:4px 0;font-size:calc(16px * var(--s));line-height:1.35}.parts b{color:#f1f5ff}.engine-controls{justify-content:center;margin:5px 0 0}.engine-steps{display:flex;gap:5px;margin:6px 0 0}.engine-steps span{flex:1;height:4px;border-radius:8px;background:#354362}.engine-steps span.active{background:#ffbc83}.engine-steps span.active.cold{background:#86cfff}#engineStage{min-height:2.5em}
+svg.lab .money{font-size:calc(12px * var(--s));font-weight:750}svg.lab .energy-value{font-size:calc(14px * var(--s));font-weight:800}.fuel-note{font-size:.72em!important;margin:3px 0 5px!important;line-height:1.3}.fuel-note a{color:inherit;text-decoration:underline}
+.tools>div{align-items:stretch;flex-wrap:wrap;max-width:100%}.tools button{padding-inline:8px}@media(max-width:440px){.tools{gap:4px}.tools>div{gap:4px!important}.tools button{padding-inline:6px}.tools a{white-space:nowrap}}
+.anim-number{color:#8edcf3;font-weight:800;white-space:nowrap}.tabs .anim-number{display:block;font-size:.88em;margin-bottom:3px}.demo h3 .anim-number{display:block;font-size:.82em;margin-bottom:4px}
+.control.wide{grid-template-columns: minmax(100px,1fr) minmax(65px,1.3fr) 70px}.demo .controls2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.demo .controls2 button{padding:7px 4px;font-size:.81em}.smallline{text-align:center;color:#b4c3df;font-size:.8em;margin:4px 0}.demo .stage{min-height:0;margin:6px 0}.demo .view svg{overflow:hidden}.practice h3{margin:10px 0 4px;font-size:1em}.practice details{margin:5px 0 9px}.practice .note{margin:4px 0}.control.wide output{font-size:.93em}.vessel-label{font-size:calc(12px * var(--s))!important}.heat-btn{min-width:120px}.flowlegend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;font-size:.8em;color:#b4c3df} .flowlegend b{color:#ffd3a0}
+</style></head><body><main><div class="tools"><a href="./">← Все темы</a><div style="display:flex;gap:5px"><button id="fontBtn">А+ · 100%</button><button id="pauseBtn">Ⅱ Анимации</button><button id="downloadBtn" type="button">Скачать</button></div></div>
+<div class="top"><svg class="logo" viewBox="-80 -68 160 136" aria-label="МХ"><g fill="none" stroke="currentColor" stroke-width="2.6"><ellipse rx="72" ry="25"/><ellipse rx="72" ry="25" transform="rotate(60)"/><ellipse rx="72" ry="25" transform="rotate(120)"/></g><g fill="currentColor"><circle cx="72" r="6"/><circle cx="72" r="6" transform="rotate(60)"/><circle cx="72" r="6" transform="rotate(120)"/><circle r="31"/></g><text y="9" text-anchor="middle" font-size="25" font-weight="600" fill="#fff">МХ</text></svg><span>Тема 15 · Термодинамика · ОУП.06 Физика · Лечебное дело</span></div>
+<h1>Испарение и кипение</h1>
+<style>
+[hidden]{display:none!important}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 16px}
+#steps button,.turn button{font-size:.87em;padding:11px 3px;font-weight:650}
+#steps [aria-current=step],button.next{background:#94efdf;color:#092332;border-color:#94efdf;font-weight:750}
+.track{height:5px;border-radius:4px;background:#243654;overflow:hidden}
+#progress{height:100%;width:25%;background:#79e0d1;transition:width .25s}
+.turn{display:flex;justify-content:space-between;margin:18px 0}
+.turn button{padding:10px 18px}
+.turn button:disabled{visibility:hidden}
+#test{background:linear-gradient(135deg,#162d45,#101e34);border:1px solid #344d63;border-radius:17px;padding:clamp(12px,3vw,24px)}
+#count{color:#8ce5d8;font-size:.84em;font-weight:700}
+#question{font-size:1.24em;line-height:1.35;margin:10px 0 18px}
+#opts button{display:block;width:100%;text-align:left;background:#1a3850;border:1px solid #40617a;margin:8px 0;padding:13px;font-size:.95em;line-height:1.3}
+#opts button:enabled:hover{border-color:#86eadf}
+#opts button:disabled{opacity:1;cursor:default}
+#opts button.good{border-color:#83edc8;background:#12453f;color:#bcffe2}
+#opts button.bad{border-color:#fcae9c;background:#512c3a;color:#ffded9}
+#explain{margin:15px 0;font-size:.95em}
+#experiment{width:100%;max-width:460px;margin:10px auto;display:block;background:#0a1a2e;border-radius:12px}
+#test .actions16{display:flex;gap:8px;flex-wrap:wrap}
+#result li{margin:8px 0}
+#result button{font-size:.85em}
+@media(max-width:620px){#steps{grid-template-columns:1fr 1fr}#steps button{font-size:.82em}.turn button{font-size:.82em}}
+</style>
+<div class="track"><div id="progress"></div></div>
+<nav id="steps" aria-label="Разделы лекции"><button>1. Испарение</button><button>2. Кипение</button><button>3. Теплота</button><button>4. Закрепление</button></nav>
+<section id="evap"><h2><span class="num">1</span>Испарение и конденсация</h2>
+<p class="def theory">Испарение — переход жидкости в пар с её поверхности.</p>
+<p class="note">Происходит при любой температуре, при которой жидкость существует. Из жидкости вылетают наиболее быстрые молекулы. Если нет подвода теплоты, жидкость охлаждается.</p>
+<p class="theory">Испарение ускоряется при увеличении температуры, площади поверхности жидкости и движении воздуха над ней.</p>
+<p class="def theory">Конденсация — переход пара в жидкость. При этом выделяется теплота.</p>
+<div class="demo"><h3><span class="anim-number">Анимация № 1</span>Почему высыхает вода?</h3>
+<div class="view"><svg class="lab" id="evScene" viewBox="0 0 360 224" role="img" aria-label="Испарение с поверхности воды и конденсация пара на холодной пластине">
+<defs>
+ <radialGradient id="oxygen" cx="30%" cy="24%" r="74%">
+  <stop stop-color="#ffe4d7"/><stop offset=".28" stop-color="#ff9881"/><stop offset=".76" stop-color="#ec5647"/><stop offset="1" stop-color="#aa302c"/>
+ </radialGradient>
+ <radialGradient id="hydrogen" cx="30%" cy="23%" r="77%">
+  <stop stop-color="#fff"/><stop offset=".45" stop-color="#f0f7fc"/><stop offset="1" stop-color="#728ba3"/>
+ </radialGradient>
+ <g id="h2o">
+  <circle cx="-2.6" cy="1.7" r="1.85" fill="url(#hydrogen)" stroke="#667f96" stroke-width=".28"/>
+  <circle cx="2.6" cy="1.7" r="1.85" fill="url(#hydrogen)" stroke="#667f96" stroke-width=".28"/>
+  <circle cy="-.65" r="2.8" fill="url(#oxygen)" stroke="#a83332" stroke-width=".22"/>
+ </g>
+ <radialGradient id="evShadow">
+  <stop stop-color="#255e83" stop-opacity=".42"/><stop offset="1" stop-color="#255e83" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="evDrop" x2="0" y2="1">
+  <stop stop-color="#e6fbff"/><stop offset=".57" stop-color="#9ad7f3"/><stop offset="1" stop-color="#47a2c9"/>
+ </linearGradient>
+ <clipPath id="bowlPhotoClip" clipPathUnits="userSpaceOnUse">
+  <path d="M124 302 C124 270 673 268 673 300 L656 462 Q650 489 584 500 Q401 520 227 500 Q157 492 142 462Z"/>
+ </clipPath>
+ <clipPath id="platePhotoClip" clipPathUnits="userSpaceOnUse">
+  <path d="M167 29 H633 Q647 29 653 42 L681 94 Q686 106 676 113 L646 137 H161 L131 113 Q119 104 126 92 L151 44 Q158 29 167 29Z"/>
+ </clipPath>
+ <clipPath id="evClip"><rect id="evClipRect" x="112" y="126" width="136" height="58" rx="8"/></clipPath>
+ <clipPath id="evGlassClip"><path id="evGlassPath" d="M108 103V175Q108 189 122 189H238Q252 189 252 175V103Z"/></clipPath>
+ <marker id="windArrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#1485b7"/></marker>
+</defs>
+<ellipse cx="180" cy="194" rx="113" ry="12" fill="url(#evShadow)"/>
+<g id="evPlate" style="display:none">
+ <svg x="94" y="18" width="172" height="22" viewBox="120 27 564 112" preserveAspectRatio="none" aria-hidden="true">
+  <image id="plateArt" x="0" y="0" width="800" height="533" clip-path="url(#platePhotoClip)"/>
+ </svg>
+ <text x="180" y="13" text-anchor="middle" class="cold small">Холодная поверхность</text>
+ <g id="evDrops" fill="url(#evDrop)" stroke="#4789ad" stroke-width=".26"/>
+</g>
+<svg id="evVessel" x="108" y="92" width="144" height="99" viewBox="124 267 549 240" preserveAspectRatio="none" aria-hidden="true">
+ <image id="vesselArt" x="0" y="0" width="800" height="533" clip-path="url(#bowlPhotoClip)"/>
+</svg>
+<g id="evWind" opacity="0" stroke="#1485b7" stroke-width="1.75" fill="none">
+ <path d="M18 60H85" marker-end="url(#windArrow)"/><path d="M18 78H85" marker-end="url(#windArrow)"/><path d="M275 60H342" marker-end="url(#windArrow)"/>
+</g>
+<g id="evAir"/>
+<g id="evMolecules" clip-path="url(#evClip)"/>
+<ellipse id="evSurface" cx="180" cy="126" rx="68" ry="4" fill="none" stroke="#e9fdff" stroke-width=".8" opacity=".74" clip-path="url(#evGlassClip)"/>
+<text x="180" y="211" text-anchor="middle" class="small">Вода</text>
+</svg></div>
+<div class="control wide"><label for="evTemp">Температура</label><input id="evTemp" type="range" min="10" max="80" value="30" step="5"><output id="evTempV">30 °C</output></div>
+<div class="controls2"><button id="evArea" aria-pressed="false">Площадь: малая</button><button id="evAirflow" aria-pressed="false">Ветер: нет</button></div><div class="row" style="justify-content:center"><button id="evCond" aria-pressed="false">Конденсация</button></div>
+<p class="stage" id="evStatus" aria-live="polite">Испарение: медленное</p></div>
+<p class="note">Пример: после обработки кожи спиртом ощущается холод — на испарение расходуется энергия.</p></section>
+<section id="boilingPage" hidden><h2><span class="num">2</span>Кипение и давление</h2>
+<p class="def theory">Кипение — интенсивное парообразование, происходящее во всём объёме жидкости.</p>
+<p class="theory">При постоянном давлении температура чистой кипящей жидкости не меняется.</p>
+<p class="note">Чем выше внешнее давление, тем выше температура кипения. Вода при нормальном атмосферном давлении (101,3 кПа) кипит при 100 °C.</p>
+<style>#waterLab .layout{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}#waterLab .card{background:linear-gradient(150deg,rgba(25,46,69,.98),rgba(14,27,47,.96));border:1px solid var(--stroke);border-radius:22px;padding:22px;box-shadow:0 15px 35px #020a1740}#waterLab .title{font-size:calc(19px * var(--s));font-weight:750;margin:0 0 12px}#waterLab .caption{font-size:calc(13px * var(--s));color:var(--muted)}#waterLab .scene{height:345px;position:relative;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 88%,#254660 0%,#10273c 43%,#0c1c2e 80%);border:1px solid #29445b;margin-top:15px}#waterLab .scene:before{content:'';position:absolute;top:20px;left:7%;right:7%;height:1px;background:linear-gradient(90deg,transparent,#3d6378,transparent)}#waterLab .pressure-label{position:absolute;left:16px;top:14px;font-size:calc(12px * var(--s));color:#bcd1e4}#waterLab .steam{position:absolute;top:30px;width:170px;height:100px;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse at 30% 60%,#cfebff66,transparent 29%),radial-gradient(ellipse at 60% 25%,#d3f1ff55,transparent 26%),radial-gradient(ellipse at 70% 80%,#d3f1ff55,transparent 30%);filter:blur(12px);animation:float 3s ease-in-out infinite alternate}#waterLab .scene.boiling .steam{opacity:.8}#waterLab .pot{position:relative;width:216px;height:235px;margin-bottom:44px;border:5px solid #adc0da;border-top:9px solid #dbe8f9;border-radius:8px 8px 35px 35px;background:linear-gradient(90deg,#9bd8f51a,#d8f4ff13 20%,#c4f3ff0b 75%,#abdefd20);box-shadow:inset 12px 0 20px #c8eaff12,0 9px 30px #0005;overflow:hidden;z-index:1}#waterLab .water{position:absolute;bottom:0;left:0;right:0;height:72%;background:linear-gradient(180deg,#5ed4f5ac,#178bc9c9 35%,#1462a9dd);border-top:3px solid #b4f6ff;transition:height .2s}#waterLab .water:before{content:'';position:absolute;left:8%;top:3px;width:70%;height:8px;border-radius:50%;background:#d4ffff48;filter:blur(5px)}#waterLab #bubbles{position:absolute;inset:0;width:100%;height:100%;display:block}#waterLab .heat{position:absolute;bottom:11px;width:160px;height:37px;border-radius:60% 60% 40% 40%;background:radial-gradient(ellipse,#ffa943 5%,#ff5a24ab 38%,transparent 72%);filter:blur(6px);opacity:.8;animation:pulse .9s infinite alternate}#waterLab .base{position:absolute;bottom:0;height:23px;width:290px;border-radius:12px 12px 0 0;background:linear-gradient(#8093ab,#334960);border:1px solid #a4b6c9}#waterLab .thermometer{position:absolute;right:20px;top:55px;width:53px;text-align:center;font-size:calc(12px * var(--s));color:#c9d6e4}#waterLab .thermo-track{width:14px;height:146px;border:2px solid #a5cbe0;border-radius:15px;margin:11px auto 1px;position:relative;background:#0a2434}#waterLab .thermo-fill{position:absolute;bottom:2px;left:2px;right:2px;height:50%;background:linear-gradient(#ffca79,#ff7555);border-radius:10px;transition:height .15s}#waterLab .status{padding:12px 16px;border-radius:12px;background:#0b263b;border:1px solid #2b5870;margin-top:15px;color:#deefff;font-weight:550}#waterLab .status strong{color:var(--teal)}#waterLab .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}#waterLab .metric{padding:13px;background:#0d1e32;border:1px solid #2c435a;border-radius:14px}#waterLab .metric small{display:block;font-size:calc(12px * var(--s));color:var(--muted)}#waterLab .metric b{font-size:calc(28px * var(--s));font-variant-numeric:tabular-nums}#waterLab .metric b span{font-size:calc(16px * var(--s));color:var(--muted)}#waterLab label.row{display:flex;justify-content:space-between;gap:12px;font-size:calc(15px * var(--s));font-weight:650;margin-top:18px}#waterLab output{color:var(--teal);font-variant-numeric:tabular-nums}#waterLab input[type=range]{width:100%;height:12px;accent-color:#5adbd7;cursor:pointer;margin-top:13px}#waterLab .range-labels{display:flex;justify-content:space-between;font-size:calc(11px * var(--s));color:#a7b7c9}#waterLab .presets{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 3px}#waterLab button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 13px;background:#1b344d;border:1px solid #45627c;color:#eaf7ff;transition:background .2s}#waterLab button:hover{background:#284963}#waterLab button:focus-visible,#waterLab input:focus-visible{outline:3px solid #a0f8ec;outline-offset:3px}#waterLab button.active{background:#194f55;border-color:#61e6dd;color:#a5fff3}#waterLab .buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}#waterLab .primary{background:#56dace;color:#082b36;font-weight:800;border:0}#waterLab .primary:hover{background:#96fff0}#waterLab .chartbox{margin-top:13px;border:1px solid #2a4862;border-radius:14px;background:#0a1d30;overflow:hidden}#waterLab svg{width:100%;height:auto;display:block}#waterLab .axis{font-size:calc(12px * var(--s));fill:#a9c0d5}#waterLab .grid{stroke:#35516a;stroke-width:1;stroke-dasharray:4 5}#waterLab .axisline{stroke:#6b87a0;stroke-width:1.2}#waterLab .footnote{margin:17px 0 0;color:#d4e2ef;background:#0e2a39;padding:12px 14px;border-radius:12px;border-left:3px solid var(--teal)}#waterLab .source{font-size:calc(12px * var(--s));color:#aebdd0;margin-top:17px}#waterLab .source a{color:#8beae4}#waterLab .legend{font-size:calc(13px * var(--s));color:#c2d7e9;margin-top:9px}#waterLab .dot{display:inline-block;width:11px;height:11px;background:#ffdc87;border-radius:50%;margin-right:6px}#waterLab footer{margin-top:18px;color:#9fb3c9;font-size:calc(13px * var(--s))}#waterLab{--teal:#61e6dd;--muted:#a6b7cd;--stroke:#30445d;width:min(1196px,96vw);margin:18px 0;position:relative;left:50%;transform:translateX(-50%);font:calc(16px * var(--s))/1.45 Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums;color:#f4f9ff}
+#waterLab .heat{opacity:0;animation:none;transition:opacity .32s}
+#waterLab .on .heat{opacity:.9}
+#waterLab .thermo-fill{transition:none}
+#waterLab .thermometer{width:75px;right:9px}
+#waterLab .metric i{font-style:normal;text-align:right;display:inline-block;width:4.6ch}
+#waterLab .metric b{display:block;white-space:nowrap;margin-top:3px}
+#waterLab .status{display:flex;align-items:center;min-height:53px;font-size:.94em}
+#waterLab .buttons{display:grid;grid-template-columns:1.2fr 1fr}
+#waterLab .presets{display:grid;grid-template-columns:repeat(3,1fr)}
+#waterLab button{padding:11px 3px;font-size:.92em;min-height:45px}
+#waterLab .card{min-width:0}
+#waterLab input[type=range]{margin:6px 0;height:20px;touch-action:pan-y}
+#waterLab .axis{font-size:calc(14px * var(--s))}
+#waterLab .pressure-label{z-index:2}
+#waterLab .metric small{line-height:1.3}
+#waterLab .title{font-size:1.17em}
+@media(max-width:980px){
+#waterLab .card{padding:14px}
+#waterLab .layout{gap:10px}
+#waterLab .metric{padding:10px 7px}
+#waterLab .metric b{font-size:calc(23px * var(--s))}
+#waterLab .presets{gap:4px}
+#waterLab button{font-size:.82em}
+#waterLab .thermometer{right:1px;width:19%;font-size:calc(11px * var(--s))}
+#waterLab .pot{width:min(55%,210px)}
+#waterLab .base{width:76%}
+}
+@media(max-width:800px){
+#waterLab{width:100%;max-width:570px}
+#waterLab .layout{grid-template-columns:100%}
+#waterLab .scene{height:275px}
+#waterLab .pot{height:186px;margin-bottom:36px}
+#waterLab .status{min-height:60px;font-size:.87em;padding:8px 11px}
+#waterLab .axis{font-size:calc(17px * var(--s))}
+#waterLab .metric small{min-height:2.6em}
+#waterLab .buttons{margin-top:10px}
+#waterLab .thermometer{top:45px;font-size:calc(10px * var(--s))}
+#waterLab .legend,#waterLab .caption{display:none}
+}
+@media(max-width:370px){#waterLab .card{padding:10px}#waterLab .thermometer>div:first-child{font-size:calc(9px * var(--s))}#waterLab .metric b{font-size:calc(20px * var(--s))}}
+#waterLab input[type=range]{appearance:none;-webkit-appearance:none;background:linear-gradient(to right,#5adbd7 var(--fill),#d8e1eb var(--fill)) center/100% 5px no-repeat}
+#waterLab input::-webkit-slider-thumb{-webkit-appearance:none;background:#566477;border:2px solid white;width:20px;height:20px;border-radius:50%}
+#waterLab input::-moz-range-thumb{background:#566477;border:2px solid white;width:16px;height:16px;border-radius:50%}
+#waterLab #thermo-value{display:block;white-space:nowrap;font-variant-numeric:tabular-nums}
+#waterLab .scene:before{left:52%}
+#waterLab .metric i{width:4.7ch}
+#waterLab .presets{grid-template-columns:1fr 1fr 1.4fr}
+@media(max-width:440px){#waterLab .presets button{font-size:calc(clamp(11px,3.3vw,14px) * var(--s))}}
+#waterLab .water{display:none}
+#waterLab .heat{transition:none;filter:none;height:9px;bottom:28px;width:42%;max-width:175px;border-radius:10px;background:linear-gradient(#fff4ae,#ffae38,#fa5622);box-shadow:0 0 12px #ff692e,0 0 28px #ff732b;opacity:0}
+#waterLab .status{min-height:70px}
+@media(max-width:800px){#waterLab .heat{height:6px;bottom:25px}#waterLab .status{min-height:78px}}
+#waterLab .heat{background:none;box-shadow:none;height:37px;bottom:13px;width:47%;max-width:184px;border-radius:0;pointer-events:none}
+#waterLab .base{height:14px}
+@media(max-width:800px){#waterLab .heat{height:31px}}
+</style><div id="waterLab" aria-label="Анимация № 2"><div class="layout"><section class="card"><h3 class="title">01 · Наблюдаем кипение</h3><p class="caption">При нагревании вода перемешивается. Такое движение называют конвекцией.</p><div class="scene" id="scene"><div class="pressure-label" id="scene-pressure">Внешнее давление: 101,3 кПа</div><div class="steam"></div><div class="pot"><div class="water"></div><canvas width="420" height="440" id="bubbles" aria-label="Анимация пузырьков воды"></canvas></div><canvas id="boilVapor" class="vapor-layer" aria-hidden="true"></canvas><div class="heat" id="heat" aria-hidden="true"><svg viewBox="100 178 160 31" preserveAspectRatio="none" style="width:100%;height:100%;overflow:visible"><defs><radialGradient id="ember"><stop stop-color="#ff8a28" stop-opacity=".55"/><stop offset="1" stop-color="#ff7020" stop-opacity="0"/></radialGradient></defs><g id="boilFlames"><ellipse cx="180" cy="197" rx="79" ry="17" fill="url(#ember)"/><g id="jet0" transform="translate(10 8)"><path id="jet0o" d="M0 0 C-4 -5 -3 -11 0 -16 C3 -11 4 -5 0 0 Z" fill="#ff8f4f" opacity=".95"/><path id="jet0i" d="M0 -2 C-2 -6 -1.3 -9 0 -12 C1.3 -9 2 -6 0 -2 Z" fill="#ffd266" opacity=".95"/></g>
+<g id="jet1" transform="translate(20 6)"><path id="jet1o" d="M0 0 C-4 -6 -3 -13 0 -19 C3 -13 4 -6 0 0 Z" fill="#ff8f4f" opacity=".95"/><path id="jet1i" d="M0 -2 C-2 -7 -1.4 -11 0 -15 C1.4 -11 2 -7 0 -2 Z" fill="#ffd266" opacity=".95"/></g>
+<g id="jet2" transform="translate(30 8)"><path id="jet2o" d="M0 0 C-4 -5 -3 -11 0 -16 C3 -11 4 -5 0 0 Z" fill="#ff8f4f" opacity=".95"/><path id="jet2i" d="M0 -2 C-2 -6 -1.3 -9 0 -12 C1.3 -9 2 -6 0 -2 Z" fill="#ffd266" opacity=".95"/></g><g id="jet3" transform="translate(10 8)"><path id="jet3o" d="M0 0 C-4 -5 -3 -11 0 -16 C3 -11 4 -5 0 0 Z" fill="#ff8f4f" opacity=".95"/><path id="jet3i" d="M0 -2 C-2 -6 -1.3 -9 0 -12 C1.3 -9 2 -6 0 -2 Z" fill="#ffd266" opacity=".95"/></g>
+<g id="jet4" transform="translate(20 6)"><path id="jet4o" d="M0 0 C-4 -6 -3 -13 0 -19 C3 -13 4 -6 0 0 Z" fill="#ff8f4f" opacity=".95"/><path id="jet4i" d="M0 -2 C-2 -7 -1.4 -11 0 -15 C1.4 -11 2 -7 0 -2 Z" fill="#ffd266" opacity=".95"/></g>
+<g id="jet5" transform="translate(30 8)"><path id="jet5o" d="M0 0 C-4 -5 -3 -11 0 -16 C3 -11 4 -5 0 0 Z" fill="#ff8f4f" opacity=".95"/><path id="jet5i" d="M0 -2 C-2 -6 -1.3 -9 0 -12 C1.3 -9 2 -6 0 -2 Z" fill="#ffd266" opacity=".95"/></g><g id="jet6" transform="translate(10 8)"><path id="jet6o" d="M0 0 C-4 -5 -3 -11 0 -16 C3 -11 4 -5 0 0 Z" fill="#ff8f4f" opacity=".95"/><path id="jet6i" d="M0 -2 C-2 -6 -1.3 -9 0 -12 C1.3 -9 2 -6 0 -2 Z" fill="#ffd266" opacity=".95"/></g>
+<g id="jet7" transform="translate(20 6)"><path id="jet7o" d="M0 0 C-4 -6 -3 -13 0 -19 C3 -13 4 -6 0 0 Z" fill="#ff8f4f" opacity=".95"/><path id="jet7i" d="M0 -2 C-2 -7 -1.4 -11 0 -15 C1.4 -11 2 -7 0 -2 Z" fill="#ffd266" opacity=".95"/></g>
+<g id="jet8" transform="translate(30 8)"><path id="jet8o" d="M0 0 C-4 -5 -3 -11 0 -16 C3 -11 4 -5 0 0 Z" fill="#ff8f4f" opacity=".95"/><path id="jet8i" d="M0 -2 C-2 -6 -1.3 -9 0 -12 C1.3 -9 2 -6 0 -2 Z" fill="#ffd266" opacity=".95"/></g></g>
+</svg></div><div class="base"></div><div class="thermometer"><div>Термометр</div><div class="thermo-track"><div class="thermo-fill" id="thermo-fill"></div></div><span id="thermo-value">20 °C</span></div></div><div class="status" id="status" aria-live="polite">Вода нагревается.</div><div class="buttons"><button type="button" class="primary" id="play">▶ Начать нагрев</button><button type="button" id="reset">↺ Сбросить</button></div><label class="row" for="waterT">Температура воды <output id="temp-out">20 °C</output></label><input type="range" id="waterT" min="20" max="140" step="0.1" value="20"><div class="range-labels"><span>20 °C</span><span>80 °C</span><span>140 °C</span></div></section><section class="card"><h3 class="title">02 · Изменяем давление</h3><div class="metrics"><div class="metric"><small>Внешнее давление</small><b id="p-number"><i id="pval">101,3</i> <span>кПа</span></b></div><div class="metric"><small>Температура кипения</small><b id="tb-number"><i id="tval">100,0</i> <span>°C</span></b></div></div><label class="row" for="pressure">Давление <output id="p-out">101,3 кПа</output></label><input type="range" id="pressure" min="20" max="205" value="101.3" step="0.1"><div class="range-labels"><span>20 кПа · разрежение</span><span>205 кПа · повышенное</span></div><div class="presets"><button type="button" data-p="70">Горы<br>70 кПа</button><button type="button" data-p="101.3" class="active">Море<br>101,3 кПа</button><button type="button" data-p="205">Стерилизация<br>205 кПа</button></div><div class="chartbox"><div class="chart-heading" id="chartHeading">Температура кипения, °C</div><svg id="chart" viewBox="0 18 500 277" role="img" aria-labelledby="chartHeading chartAxis"><g id="grid"></g><path id="curve" fill="none" stroke="#087e90" stroke-width="3.5" stroke-linecap="round"></path><line id="marker-guide" stroke="#b56b24" stroke-width="1.5" stroke-dasharray="5 5"></line><circle id="marker" r="7" fill="#f0a746" stroke="#fff8e9" stroke-width="2"></circle><g id="marker-label"><rect x="0" y="0" width="130" height="28" rx="9" fill="#f2ce83"></rect><text id="marker-text" x="65" y="14" text-anchor="middle" dominant-baseline="central" fill="#152638" font-weight="800">100,0 °C</text></g></svg><div class="chart-axis" id="chartAxis">Внешнее давление, кПа</div></div><div class="legend"><span class="dot"></span>Температура кипения при выбранном давлении</div><div class="footnote"><strong>Чем ниже давление,</strong> тем ниже температура кипения воды.</div></section></div></div>
+<p class="note">В горах при 70 кПа вода кипит примерно при 90 °C. Для стерилизации инструментов используют горячий пар под давлением. При абсолютном давлении 205 кПа вода кипит примерно при 121 °C.</p></section>
+<section id="energyPage" hidden><h2><span class="num">3</span>Теплота парообразования</h2>
+<p class="def theory">Удельная теплота парообразования — количество теплоты, необходимое для превращения 1 кг жидкости в пар при постоянной температуре.</p>
+<p class="note">Зачем считать теплоту? Например, чтобы узнать, сколько энергии уйдёт на испарение воды в дистилляторе. Если известна мощность нагревателя, по этой энергии можно оценить время работы после закипания.</p>
+<div class="formula">Q = Lm</div>
+<p class="note"><span class="quantity">Q</span> — количество теплоты (<span class="unit">Дж</span>).<br><span class="quantity">L</span> — удельная теплота парообразования (<span class="unit">Дж/кг</span>).<br><span class="quantity">m</span> — масса испарившейся жидкости (<span class="unit">кг</span>).</p>
+<p class="note">Для воды при 100 °C: <b class="quantity">L = 2,3 · 10<sup>6</sup></b> <span class="unit">Дж/кг</span> (округлённо). При конденсации такой же массы пара при той же температуре выделяется столько же теплоты. В формуле Q берём количество теплоты по модулю.</p>
+<div id="latentLab" class="demo">
+<style>
+#latentLab .bench{position:relative;background:radial-gradient(ellipse at 50% 80%,#203e54,#0b172a 74%);overflow:hidden}
+#latentLab canvas{display:block;width:100%;height:auto}
+#latentLab .thermRead{position:absolute;right:5%;top:13%;font-size:.77em;text-align:center;color:#bfd6e9}
+#latentLab .thermRead b{display:block;color:#ffca91;font-size:1.55em}
+#latentLab .scaleRead{position:absolute;left:50%;bottom:6.7%;transform:translateX(-50%);width:36%;text-align:center;line-height:1.16;font-size:.68em;color:#a6d9cd}
+#latentLab .scaleRead b{display:block;color:#a1f2d9;font-size:1.65em;font-weight:750}
+#latentLab output,#latentLab strong{font-variant-numeric:tabular-nums}
+#latentLab .labButtons{display:grid;grid-template-columns:1.5fr 1fr;gap:7px;margin:9px 0}
+#latentLab .labButtons button{font-size:.85em}
+#latentLab #qRun{background:#96ebdb;color:#092636;font-weight:750}
+#latentLab #qRun[aria-pressed=true]{background:#ffbf81}
+#latentLab button:disabled{opacity:.55}
+#latentLab .read{font-size:.79em}
+#latentLab .read strong{font-size:1.27em}
+#latentLab .labStatus{min-height:2.8em;font-size:.86em;margin:8px 0;color:#d4e5f7}
+#latentLab details{font-size:.85em;margin:6px 0}
+@media(max-width:390px){#latentLab .scaleRead b{font-size:1.42em}#latentLab .thermRead{right:3%}}
+</style>
+<h3><span class="anim-number">Анимация № 3</span>Кипение на весах</h3>
+<p class="note">В открытом сосуде 1 кг воды при 100 °C. Включи нагрев и сравни показания приборов.</p>
+<div class="view bench">
+<canvas id="qBench" width="720" height="476" aria-label="Открытый сосуд с водой, нагреватель и электронные весы"></canvas>
+<div class="thermRead">Термометр<b id="qTemp">100 °C</b></div>
+<div class="scaleRead">Вода на весах<b><output id="qMass">1,000</output> кг</b></div>
+</div>
+<div class="labButtons"><button id="qRun" aria-pressed="false">Включить нагрев</button><button id="qReset">Сброс</button></div>
+<div class="results">
+<div class="read">Перешло в пар<strong id="qSteam">0 г</strong></div>
+<div class="read">Передано теплоты<strong id="qValue">0,0 кДж</strong></div>
+</div>
+<p class="labStatus" id="qStatus" aria-live="polite">Вода готова к кипению.</p>
+<details><summary>Посмотреть расчёт</summary><p id="qCalc"></p></details>
+<p class="note">Опыт ускорен. Масса сосуда и нагревателя вычтена, теплопотери не учитываются.</p>
+</div>
+</section><section id="review" hidden>
+<style>
+#switch17{display:flex;gap:8px;margin-bottom:12px}
+#switch17 button{flex:1;padding:10px;font-weight:650}
+#switch17 button[aria-pressed=true]{color:#a1f7e7;background:#14424c;border-color:#65dccc}
+#tasks{padding:10px 15px;border:1px solid #344d63;border-radius:16px;background:#102338}
+#tasks h3{margin-top:16px;color:#99eadd}
+</style>
+<div id="switch17"><button id="theoryTab" aria-controls="test" aria-pressed="true">Теория</button><button id="practiceTab" aria-controls="tasks" aria-pressed="false">Практика</button></div>
+<section id="test"><div id="count"></div><h3 id="question"></h3>
+<canvas id="experiment" width="800" height="244" hidden aria-label="Опыт с повышением давления при 100 °C"></canvas>
+<div id="opts"></div>
+<div id="explain" aria-live="polite"></div><div id="result"></div>
+<div class="actions16"><button id="advance" class="next" hidden>Далее</button><button id="replay" hidden>Повторить опыт</button></div>
+</section>
+<section id="tasks" class="practice" hidden><p class="note">Для воды при 100 °C примите L = 2,3 · 10<sup>6</sup> Дж/кг. Потерями теплоты пренебрегайте.</p>
+<h3>1. Найти количество теплоты</h3><p>Сколько теплоты нужно, чтобы превратить 0,3 кг кипящей воды в пар?</p><details><summary>Решение</summary><div class="ex-body"><p>Q = Lm</p><p>Q = 2,3 · 10<sup>6</sup> · 0,3 = 690 000 Дж.</p><p class="answer">Ответ: 690 кДж.</p></div></details>
+<h3>2. Найти массу</h3><p>Кипящей воде передали 460 кДж теплоты. Какая масса воды превратилась в пар, если потерь нет?</p><details><summary>Решение</summary><div class="ex-body"><p>460 кДж = 460 000 Дж.</p><p>m = Q / L = 460 000 / (2,3 · 10<sup>6</sup>) = 0,2 кг.</p><p class="answer">Ответ: 200 г.</p></div></details>
+<h3>3. Кипение на весах</h3><p>В начале опыта весы показывали 1,25 кг кипящей воды. Через некоторое время осталось 875 г воды. Сколько теплоты пошло на превращение воды в пар?</p><details><summary>Решение</summary><div class="ex-body"><p>875 г = 0,875 кг.</p><p>Масса воды, перешедшей в пар, m = 1,25 − 0,875 = 0,375 кг.</p><p>Q = Lm = 2,3 · 10<sup>6</sup> · 0,375 = 8,625 · 10<sup>5</sup> Дж.</p><p class="answer">Ответ: 862,5 кДж.</p></div></details></section></section><div class="turn"><button id="back">← Назад</button><button class="next" id="forward">Далее →</button></div>
+<footer><span style="display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap"><svg width="28" height="24" viewBox="-80 -68 160 136" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><ellipse rx="72" ry="25"/><ellipse rx="72" ry="25" transform="rotate(60)"/><ellipse rx="72" ry="25" transform="rotate(120)"/></g><g fill="currentColor"><circle cx="72" r="6"/><circle cx="72" r="6" transform="rotate(60)"/><circle cx="72" r="6" transform="rotate(120)"/><circle r="31"/></g><text y="9" text-anchor="middle" font-size="25" font-weight="600" fill="#fff">МХ</text></svg><span>Разработка Мурада Магомедова</span></span></footer></main>
+<style>
+:root {
+  color-scheme:light;
+  --bg:#edf6fb; --panel:#fff; --ink:#142f46; --muted:#415d72;
+  --warm:#963b19; --cold:#0a6692; --green:#126252;
+  --line:#b8d2e3; --focus:#0075ac; --light-scene:radial-gradient(ellipse at 50% 88%,#cae9f8,#f5fbff 76%);
+}
+body {color:var(--ink);background:linear-gradient(#f5fbff,var(--bg) 670px) fixed}
+.tools {background:#f4faff;border-color:var(--line)}
+.tools a,.quantity,.self summary,summary::after,.anim-number {color:#11618c}
+.top,footer,.smallline,.flowlegend {color:var(--muted)}
+.logo,footer svg {color:#1474a3}
+h1,.theory,.parts b,.stage,.demo h3,.formula,.calcline {color:var(--ink)}
+h2 {background:#d9eef9;color:#113e5d}
+.num {color:#fff;background:#166c99}
+.def,.formula {background:#f9fdff;border-left-color:#3598c4}
+.unit,.flowlegend b {color:#884318}
+.demo {border-color:var(--line);box-shadow:0 10px 24px #255f8017}
+.view {background:var(--light-scene);border-color:#b3d2e5}
+svg.lab text {fill:var(--ink)}
+button {color:#153b58;background:#fff;border-color:#96b9d1}
+button:hover {background:#edf7fd}
+button:active,button[aria-pressed=true] {color:#0a4772;background:#d9edf9;border-color:#4389b3}
+button:focus-visible,summary:focus-visible,input:focus-visible {outline-color:var(--focus)}
+#steps [aria-current=step],button.next {background:#076c8e;color:white;border-color:#076c8e}
+#steps [aria-current=step]:hover,button.next:hover {background:#075a77}
+.track {background:#cfdee8}
+#progress {background:#238ead}
+.control input {accent-color:#1476ab}
+.read,details,#tasks {background:#f9fdff;border-color:var(--line)}
+.answer,#tasks h3 {color:#13644e}
+.key {background:#fff5e8;border-color:#bf752d}
+#test {background:#fff;border-color:var(--line);box-shadow:0 10px 24px #255f8017}
+#count {color:#146850}
+#opts button {background:#f5fbff;border-color:#a6c8dd}
+#opts button:enabled:hover {border-color:#1d7f9d}
+#opts button.good {background:#e2f5e8;color:#145035;border-color:#6ca987}
+#opts button.bad {background:#fff0eb;color:#842a26;border-color:#cb857a}
+#switch17 button[aria-pressed=true] {color:#0d5362;background:#dff3f2;border-color:#81b8bb}
+#experiment {background:var(--light-scene)}
+
+#waterLab {--teal:#086f73;--muted:#415d72;--stroke:#bbd5e5;color:var(--ink)}
+#waterLab .card {background:#fff;box-shadow:0 10px 24px #255f8017}
+#waterLab .scene {background:var(--light-scene);border-color:#a9ccdf}
+#waterLab .scene:before {display:none}
+#waterLab .vapor-layer {position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#waterLab .pressure-label,#waterLab .thermometer {z-index:3}
+#waterLab .steam {display:none}
+#waterLab .pressure-label,#waterLab .thermometer {color:#274963}
+#waterLab .steam {background:radial-gradient(ellipse at 46% 65%,#8ac6e14a,transparent 58%)}
+#waterLab .pot {
+  border-color:#76a5bf;
+  border-top-color:#e4f8ff;
+  background:linear-gradient(90deg,#7eb4cf55,#ffffffc2 11%,#f2fcff40 32%,#c2e9fa33 75%,#62a2c65c);
+  box-shadow:inset 4px 0 7px #f4fcff,0 13px 22px -12px #2b6687a3,0 0 0 1px #8db4c9;
+}
+#waterLab .pot:after {
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(96deg,#ffffff00 5%,#f0fcff8c 7%,#ffffff00 10% 82%,#f1fcff9c 93%,#ffffff00 96%);
+  box-shadow:inset 0 -7px 9px -5px #effaff;
+}
+#waterLab .base {background:linear-gradient(#e9f4f8,#6a8da4);border-color:#7c9fb4}
+#waterLab .thermo-track {background:#e8f4fa;border-color:#7ba2bc}
+#waterLab .thermo-fill {background:linear-gradient(#ffb256,#df481d)}
+#waterLab .status,#waterLab .metric,#waterLab .footnote {background:#edf7fc;border-color:#c3deeb;color:var(--ink)}
+#waterLab .range-labels,#waterLab .source,#waterLab .legend,#waterLab footer {color:var(--muted)}
+#waterLab button {background:#fff;border-color:#96b9d1;color:#153b58}
+#waterLab button:hover {background:#edf7fd}
+#waterLab button.active {background:#e0f3f2;border-color:#58999e;color:#10515b}
+#waterLab .primary {background:#076c8e;color:white}
+#waterLab .primary:hover {background:#075a77}
+#waterLab input[type=range] {background:linear-gradient(to right,#22a4bc var(--fill),#d8e6ed var(--fill)) center/100% 5px no-repeat}
+#waterLab input::-webkit-slider-thumb {background:#126e99}
+#waterLab input::-moz-range-thumb {background:#126e99}
+#waterLab button:focus-visible,#waterLab input:focus-visible {outline-color:var(--focus)}
+#waterLab .chartbox {background:#f9fdff;border-color:var(--line)}
+#waterLab .axis {fill:#405d73}
+#waterLab .chart-heading,#waterLab .chart-axis {
+ font-size:1em;line-height:1.24;color:#294a63;
+}
+#waterLab .chart-heading {font-weight:750;padding:11px 12px 1px}
+#waterLab .chart-axis {text-align:center;padding:1px 8px 11px}
+#waterLab #chart .axis,#waterLab #chart #marker-text {
+ font-size:calc(12px * var(--chart-units,1) * var(--s));
+}
+#waterLab #chart #marker-text {font-weight:750}
+@media(max-width:800px){
+ #waterLab .thermometer {right:3%;width:21%}
+ #waterLab .thermometer>div:first-child {white-space:nowrap}
+}
+#waterLab .axisline {stroke:#6f8ea3}
+#waterLab .grid {stroke:#bed7e5}
+#waterLab .source a {color:#086288}
+#waterLab .dot {background:#cf7622}
+
+#latentLab .bench {background:var(--light-scene);container-type:inline-size}
+#latentLab .thermRead {font-size:calc(clamp(9px,2.5cqi,13px) * var(--s))}
+#latentLab .scaleRead {
+ top:80.25%;bottom:auto;height:15.1%;
+ display:flex;flex-direction:column;justify-content:center;
+ font-size:calc(clamp(8px,2.4cqi,11px) * var(--s));line-height:1.04;white-space:nowrap;
+}
+#latentLab .scaleRead b {font-size:1.56em}
+#latentLab .thermRead,#latentLab .labStatus {color:#294c65}
+#latentLab .thermRead b {color:#a03916}
+#latentLab .scaleRead {color:#2e635d}
+#latentLab .scaleRead b {color:#0d6051}
+#latentLab #qRun {background:#076c8e;color:#fff}
+#latentLab #qRun[aria-pressed=true] {background:#ffe5cb;color:#773811}
+#downloadBtn {color:#0e638b}
+</style>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')',fmt=(v,d=1)=>v.toLocaleString('ru-RU',{maximumFractionDigits:d});
+function attrs(el,o){for(const [k,v] of Object.entries(o))el.setAttribute(k,v)}
+const illustration='data:image/webp;base64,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';
+const originalHtml='<!doctype html>\n'+document.documentElement.outerHTML;
+for(const id of ['vesselArt','plateArt']) $(id).setAttribute('href',illustration);
+
+function moleculeNode(group){
+ const node=document.createElementNS(NS,'use');
+ node.setAttribute('href','#h2o');
+ $(group).append(node);
+ return node;
+}
+function placeMolecule(node,x,y,size,angle){
+ node.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${angle.toFixed(1)}) scale(${size})`);
+}
+const moleculeSprite=document.createElement('canvas');
+moleculeSprite.width=moleculeSprite.height=48;
+const sprite=moleculeSprite.getContext('2d');
+function atom(x,y,r,colors){
+ const light=sprite.createRadialGradient(x-.32*r,y-.38*r,0,x,y,r);
+ colors.forEach(([stop,color])=>light.addColorStop(stop,color));
+ sprite.beginPath();sprite.arc(x,y,r,0,Math.PI*2);sprite.fillStyle=light;sprite.fill();
+}
+const whiteAtom=[[0,'#fff'],[.47,'#edf6fc'],[1,'#7890a6']];
+atom(14,32,8,whiteAtom);atom(34,32,8,whiteAtom);
+atom(24,22,12,[[0,'#ffe9d9'],[.34,'#ff9b84'],[.74,'#e95244'],[1,'#a43531']]);
+function drawMolecule(ctx,x,y,r,angle,alpha){
+ ctx.save();
+ ctx.translate(x,y);ctx.rotate(angle);ctx.globalAlpha=alpha;
+ ctx.drawImage(moleculeSprite,-r,-r,r*2,r*2);
+ ctx.restore();
+}
+
+function drawBubble(ctx,x,y,r){
+ const liquid=ctx.createRadialGradient(x-r*.37,y-r*.44,0,x,y,r);
+ liquid.addColorStop(0,'#f2feffeb');
+ liquid.addColorStop(.28,'#b3edff7a');
+ liquid.addColorStop(.7,'#6ac9ed2b');
+ liquid.addColorStop(1,'#e4faffc4');
+ ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);
+ ctx.fillStyle=liquid;ctx.fill();
+ ctx.strokeStyle='#e7fcff';ctx.lineWidth=Math.max(.65,r*.11);ctx.stroke();
+}
+
+const downloadButton=$('downloadBtn');
+downloadButton.onclick=()=>{
+ const link=document.createElement('a');
+ link.download='15_lekcia_v34.html';
+ link.href=URL.createObjectURL(new Blob([originalHtml],{type:'text/html;charset=utf-8'}));
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+
+
+let paused=false,scale=0;
+const sizes=[100,110,120];
+const fontScale=()=>sizes[scale]/100;
+$('fontBtn').onclick=()=>{
+ scale=(scale+1)%sizes.length;
+ document.documentElement.style.setProperty('--s',fontScale());
+ $('fontBtn').textContent='А+ · '+sizes[scale]+'%';
+ if(page===3&&!$('test').hidden&&!$('experiment').hidden)experiment(0);
+};
+$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶ Анимации':'Ⅱ Анимации';$('pauseBtn').setAttribute('aria-pressed',String(paused))};
+// Evaporation: illustrative particles, evaporation affected by temperature, area and ventilation.
+let wide=false,wind=false,cond=false,temp=30,left=112,w=136,evClock=0,spawn=0;
+const liquid=Array.from({length:44},(_,i)=>({el:moleculeNode('evMolecules'),x:Math.random(),y:Math.random(),dx:Math.cos(i*2.4),dy:Math.sin(i*2.4)}));
+const vapor=Array.from({length:64},()=>({el:moleculeNode('evAir'),live:false,x:0,y:0,dx:0,dy:0,mode:'free',life:0,turn:0}));
+function launchVapor(p,seed=false){
+ p.live=true;p.x=left+8+Math.random()*(w-16);p.y=seed?94+Math.random()*27:125;
+ p.mode=seed||(!cond&&Math.random()<.72)?'near':'free';p.life=1.6+Math.random()*2.2;p.turn=0;
+ p.dx=(Math.random()-.5)*18;p.dy=-(20+temp*.5+Math.random()*17);
+}
+function changeDirection(p){const a=Math.random()*Math.PI*2,sp=11+(temp-10)*.13;p.dx=Math.cos(a)*sp;p.dy=Math.sin(a)*sp;p.turn=.18+Math.random()*.32;}
+// Collect condensate above the opening of either vessel.
+const drops = Array.from({length:7}, (_, i) => {
+ const shape = document.createElementNS(NS, 'path');
+ attrs(shape, {d:'M0 -1.35 C.28 -.62 1 -.05 1 .6 A1 1 0 0 1 -1 .6 C-1 -.05 -.28 -.62 0 -1.35Z', visibility:'hidden'});
+ $('evDrops').append(shape);
+ return {shape, x:120 + i*20, amount:0, fall:null};
+});
+function renderDrops(dt){
+ for(const drop of drops){
+  if(drop.fall){
+   const f = drop.fall;
+   f.speed += 380 * dt;
+   f.y += f.speed * dt;
+   if(f.y >= 126){
+    drop.fall = null;
+    drop.shape.setAttribute('visibility', 'hidden');
+    continue;
+   }
+   attrs(drop.shape, {transform:`translate(${drop.x} ${f.y}) scale(${f.radius} ${f.radius*1.12})`});
+  }else if(drop.amount > 0){
+   const radius = 4.1 * Math.cbrt(drop.amount);
+   attrs(drop.shape, {visibility:'visible', transform:`translate(${drop.x} ${39+1.35*radius}) scale(${radius})`});
+   if(drop.amount >= 1){
+    drop.fall = {y:39+1.35*radius, radius, speed:10};
+    drop.amount = 0;
+   }
+  }
+ }
+}
+function clearDrops(){
+ for(const drop of drops){
+  drop.amount = 0;
+  drop.fall = null;
+  drop.shape.setAttribute('visibility', 'hidden');
+ }
+}
+function evRate(){return (.7+(temp-10)/20)*(wide?1.55:1)*(wind?1.55:1)}
+function refreshEv(){
+ temp=+$('evTemp').value;
+ $('evTempV').textContent=temp+' °C';
+ const oldLeft=left,oldW=w;
+ w=wide?236:136;left=(360-w)/2;
+ if(oldW!==w){
+  for(const p of vapor){
+   if(p.live&&p.y>=98&&p.x>=oldLeft-1&&p.x<=oldLeft+oldW+1){
+    p.x=left+clamp((p.x-oldLeft)/oldW,5/w,1-5/w)*w;
+   }
+  }
+ }
+ attrs($('evVessel'),{x:left-4,width:w+8});
+ attrs($('evClipRect'),{x:left,width:w});
+ attrs($('evSurface'),{rx:w/2-2});
+ $('evGlassPath').setAttribute('d',`M${left-4} 103L${left} 175Q${left+1} 190 ${left+12} 190H${360-left-12}Q${360-left-1} 190 ${360-left} 175L${360-left+4} 103Z`);
+ $('evWind').style.opacity=wind?'1':'0';
+ $('evPlate').style.display=cond?'':'none';
+ $('evArea').textContent='Площадь: '+(wide?'большая':'малая');
+ $('evAirflow').textContent='Ветер: '+(wind?'есть':'нет');
+ $('evArea').setAttribute('aria-pressed',wide);
+ $('evAirflow').setAttribute('aria-pressed',wind);
+ $('evCond').setAttribute('aria-pressed',cond);
+ $('evCond').textContent=cond?'Убрать холодную поверхность':'Поднести холодную пластину';
+ const rate=evRate();
+ $('evStatus').textContent=cond?'Пар конденсируется на холодной поверхности':'Испарение: '+(rate<1.6?'медленное':rate<3.6?'быстрое':'очень быстрое');
+ if(paused) evTick(0);
+}
+$('evTemp').oninput=refreshEv;$('evArea').onclick=()=>{wide=!wide;refreshEv()};$('evAirflow').onclick=()=>{wind=!wind;refreshEv()};$('evCond').onclick=()=>{cond=!cond;if(!cond)clearDrops();refreshEv()};refreshEv();
+for(let i=0;i<8;i++)launchVapor(vapor[i],true);
+evTick(0);
+function evTick(dt){evClock+=dt;let speed=16+(temp-10)*.65;for(const p of liquid){p.x+=p.dx*speed*dt/w;p.y+=p.dy*speed*dt/58;if(p.x<.025||p.x>.975){p.x=clamp(p.x,.025,.975);p.dx*=-1}if(p.y<.05||p.y>.95){p.y=clamp(p.y,.05,.95);p.dy*=-1}placeMolecule(p.el,left+p.x*w,126+p.y*58,.78,evClock*35+p.dx*150)}// Gross escape rate at fixed temperature and area is independent of wind.
+spawn+=(.7+(temp-10)/20)*(wide?1.55:1)*dt*2.35;
+while(spawn>=1){spawn--;const p=vapor.find(p=>!p.live);if(p)launchVapor(p);}
+for(const p of vapor){if(p.live){
+ const prevX=p.x,prevY=p.y;
+ if(wind){
+  // Advection carries the existing molecules sideways, including those returning.
+  if(p.mode!=='wind'){
+   if(p.mode!=='free'){
+    p.dx=(Math.random()-.5)*18;
+    p.dy=-(20+temp*.5+Math.random()*17);
+   }
+   p.mode='wind';
+  }
+  p.x+=(p.dx+34)*dt;
+  p.y+=p.dy*dt;
+ }else{
+  if(p.mode==='wind'){p.mode='free';p.dx=(Math.random()-.5)*18;p.dy=-(20+temp*.5+Math.random()*17);}
+  if(cond&&p.mode!=='free'){p.mode='free';p.dy=-(25+temp*.5);}
+  if(p.mode==='near'){
+   p.life-=dt;p.turn-=dt;
+   if(p.y>119&&p.dy<0){p.x+=p.dx*dt;p.y+=p.dy*dt;}
+   else{
+    if(p.turn<=0)changeDirection(p);
+    p.x+=p.dx*dt;p.y+=p.dy*dt;
+    if(p.y<87){p.y=87;p.dy=Math.abs(p.dy);}
+    if(p.x<left+4||p.x>left+w-4){p.x=clamp(p.x,left+4,left+w-4);p.dx*=-1;}
+    if(p.y>=126){p.live=false;}
+   }
+   if(p.live&&p.life<=0){
+    if(Math.random()<.68){p.mode='return';p.dx=0;p.dy=24+Math.random()*14;}
+    else{p.mode='free';p.dy=-(20+temp*.5+Math.random()*17);}
+   }
+  }else if(p.mode==='return'){
+   p.y+=p.dy*dt;p.x=clamp(p.x,left+4,left+w-4);if(p.y>=126)p.live=false;
+  }else{p.x+=p.dx*dt;p.y+=p.dy*dt;}
+ }
+ // A molecule inside the vessel cannot pass through its glass wall.
+ // Clearance includes the sphere radius and the glass stroke.
+ if(p.live && prevX>=left-1 && prevX<=left+w+1 && Math.max(prevY,p.y)>=98){
+  if(p.x<left+5){p.x=left+5;if(!wind)p.dx=Math.abs(p.dx);}
+  if(p.x>left+w-5){p.x=left+w-5;if(!wind)p.dx=-Math.abs(p.dx);}
+ }
+ if(cond&&p.y<=40&&p.x>=95&&p.x<=265){
+  p.live=false;
+  const drop=drops.reduce((a,b)=>Math.abs(a.x-p.x)<Math.abs(b.x-p.x)?a:b);
+  drop.amount=Math.min(1,drop.amount+.35);
+ }
+ else if(p.y<6||p.x>357||p.x<3)p.live=false;
+ }
+ p.el.setAttribute('visibility',p.live?'visible':'hidden');
+ if(p.live)placeMolecule(p.el,p.x,p.y,1.25,evClock*39+p.dx*3);
+}
+if(cond)renderDrops(dt);
+}
+const boilRender=(()=>{
+const pressure=$('pressure'),slider=$('waterT'),scene=$('scene');
+const potCanvas=$('bubbles'),ctx=potCanvas.getContext('2d');
+const vaporCanvas=$('boilVapor'),vaporCtx=vaporCanvas.getContext('2d');
+let vaporBounds=null;
+function sizeVaporLayer(){
+ const stage=vaporCanvas.getBoundingClientRect(),pot=potCanvas.getBoundingClientRect();
+ if(!stage.width||!pot.width)return;
+ const resolution=Math.min(devicePixelRatio||1,2);
+ vaporCanvas.width=Math.round(stage.width*resolution);
+ vaporCanvas.height=Math.round(stage.height*resolution);
+ vaporBounds={resolution,left:pot.left-stage.left,top:pot.top-stage.top,
+  sx:pot.width/potCanvas.width,sy:pot.height/potCanvas.height};
+}
+const vaporObserver=new ResizeObserver(()=>{
+ sizeVaporLayer();
+ if(vaporBounds) drawBoilVapor(lastVaporHot, lastVaporSurface);
+});
+vaporObserver.observe(vaporCanvas);
+vaporObserver.observe(potCanvas);
+let heating=false,cooling=false,particles=[],delay=0;
+function saturation(T){const tc=647.096,tau=1-T/tc;let s=-7.85951783*tau+1.84408259*tau**1.5-11.7866497*tau**3+22.6807411*tau**3.5-15.9618719*tau**4+1.80122502*tau**7.5;return 22064*Math.exp(tc/T*s)}
+function boiling(p){let lo=273.16,hi=647.096;for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(saturation(mid)<p)lo=mid;else hi=mid}return (lo+hi)/2-273.15}
+let p=101.325,waterT=20,tb=boiling(p);function point(v){return [56+(v-20)/185*414,261-(boiling(v)-55)/70*209]}
+function renderGrid(){const group=$('grid');let out='';for(const t of [60,70,80,90,100,110,120]){const y=261-(t-55)/70*209;out+=`<line class="grid" x1="56" x2="470" y1="${y}" y2="${y}"/><text class="axis" x="49" y="${y}" text-anchor="end" dominant-baseline="central">${t}</text>`}for(const v of [20,50,100,150,205]){const x=point(v)[0];out+=`<line class="grid" x1="${x}" x2="${x}" y1="52" y2="261"/><text class="axis" x="${x}" y="281" text-anchor="middle">${v}</text>`}out+='<line class="axisline" x1="56" x2="470" y1="261" y2="261"/><line class="axisline" x1="56" x2="56" y1="52" y2="261"/>';group.innerHTML=out;let d='';for(let v=20;v<=205;v+=1){const [x,y]=point(v);d+=(v===20?'M':'L')+x.toFixed(2)+','+y.toFixed(2)+' '}$('curve').setAttribute('d',d)}renderGrid();
+const num=x=>x.toFixed(1).replace('.',',');
+const put=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v};
+let goal=101.3,target=null;
+const keys=document.querySelectorAll('#waterLab [data-p]');
+const chart=$('chart');
+// Convert screen pixels to SVG units so the labels retain their size on narrow screens.
+const chartObserver=new ResizeObserver(([entry])=>{
+ const renderedWidth=entry.contentRect.width;
+ if(renderedWidth>0)chart.style.setProperty('--chart-units',500/renderedWidth);
+});
+chartObserver.observe(chart);
+function graph(){
+ const x=56+(p-20)/185*414,y=261-(tb-55)/70*209;
+ attrs($('marker'),{cx:x,cy:y});attrs($('marker-guide'),{x1:x,x2:x,y1:y,y2:261});
+ attrs($('marker-label'),{transform:'translate('+clamp(x-65,60,340)+' '+(y-39)+')'});
+ put('marker-text',num(tb)+' °C');put('pval',num(p));put('tval',num(tb));
+ put('scene-pressure','Внешнее давление: '+num(p)+' кПа');put('p-out',num(p)+' кПа');
+ pressure.value=p;pressure.style.setProperty('--fill',((p-20)/1.85)+'%');
+}
+function draw(){
+ const flash=waterT>tb,active=flash||(heating&&waterT===tb);
+ scene.classList.toggle('boiling',active);scene.classList.toggle('on',heating);
+ put('temp-out',num(waterT)+' °C');put('thermo-value',num(waterT)+' °C');
+ $('thermo-fill').style.height=(4+92*(waterT-20)/120)+'%';
+ slider.value=waterT;slider.style.setProperty('--fill',((waterT-20)/1.2)+'%');
+ put('status',flash?'Вода кипит и остывает.':active?'Вода кипит. Температура постоянна.':heating?(tb-waterT<10?'Пузырьки пара схлопываются в более холодной воде.':'Тёплая вода поднимается в центре, холодная опускается у стенок.'):cooling&&waterT>20?'Вода остывает.':waterT===tb?'Достигнута температура кипения.':'Вода не кипит.');
+ $('status').style.color=active?'#08666a':'#24485f';
+ put('play',heating?'Остановить нагрев':'▶ Начать нагрев');
+}
+function setP(v){
+ goal=v;keys.forEach(b=>b.classList.toggle('active',+b.dataset.p===goal));
+ if(paused){p=goal;tb=boiling(p);graph();draw()}
+}
+keys.forEach(b=>b.onclick=()=>setP(+b.dataset.p));
+pressure.oninput=()=>setP(+pressure.value);
+slider.oninput=()=>{
+ target=Math.min(+slider.value,tb);if(+slider.value>=+tb.toFixed(1))target=tb;
+ cooling=false;
+ if(paused){waterT=target;target=null;draw()}
+};
+$('play').onclick=()=>{heating=!heating;cooling=!heating;draw()};
+$('reset').onclick=()=>{waterT=20;target=null;particles=[];delay=0;extent=flow=foam=phase=clock=0;heating=cooling=false;draw();bubbles(0)};
+let flow=0,clock=0,phase=0,foam=0;
+const TAU=Math.PI*2;
+
+const thermal=document.createElement('canvas');
+thermal.width=140;thermal.height=106;
+const tc=thermal.getContext('2d'),field=tc.createImageData(140,106);
+const bell=Array.from({length:601},(_,i)=>Math.exp(-i/80));
+let extent=0;
+function plumes(time,strength){
+ const buf=field.data;
+ for(let y=0;y<106;y++){
+  const h=(105-y)/105;
+  const fade=strength*(1-h*h)*clamp((extent-h)*4,0,1);
+  const shear=6*h*Math.sin(h*6-time*1.1);
+  const jets=[];
+  for(let i=0;i<5;i++){
+   const k=i*4.73,t=time*(1.35+.17*i),u=h*7-t+k;
+   const pulse=.5+.5*Math.sin(u+.55*Math.sin(k+t*.56));
+   const x=31+i*19+shear+(2+6*h)*Math.sin(u*.77+k)+h*5*Math.sin(2*u+k);
+   jets.push([x,1/(2.4+5*h+pulse*3.1),(.12+.37*pulse)*fade]);
+  }
+  for(let x=0;x<140;x++){
+   let f=0;
+   for(let j=0;j<5;j++){
+    const a=jets[j],dx=(x-a[0])*a[1];
+    if(Math.abs(dx)<2.7)f+=a[2]*bell[Math.floor(dx*dx*80)];
+   }
+   const b=(y*140+x)*4;
+   buf[b]=142+110*(1-h)**3;buf[b+1]=222;buf[b+2]=239-95*(1-h)**3;buf[b+3]=255*f;
+  }
+ }
+ tc.putImageData(field,0,0);
+ ctx.drawImage(thermal,0,122,420,318);
+}
+const hotPlate=scene.querySelector('.heat');let glow=0;
+let lastVaporHot=0,lastVaporSurface=()=>124;
+function drawBoilVapor(hot,surfaceY){
+ if(!vaporBounds)return;
+ const {resolution,left,top,sx,sy}=vaporBounds;
+ vaporCtx.setTransform(1,0,0,1,0,0);
+ vaporCtx.clearRect(0,0,vaporCanvas.width,vaporCanvas.height);
+ vaporCtx.setTransform(resolution*sx,0,0,resolution*sy,resolution*left,resolution*top);
+ const ceiling=-Math.min(168,Math.max(58,(top-34)/sy));
+ for(let i=0;i<24;i++){
+  const age=(clock*(.26+.26*hot+i%3*.034)+i*.618)%1;
+  const startX=39+(i*137)%341;
+  const startY=surfaceY(startX)-5;
+  const y=startY+(ceiling-startY)*age;
+  const spread=Math.max(0,-y)*.39;
+  const x=startX+Math.sin(age*5.2+i)*(11+spread);
+  const alpha=(.40+.56*hot)*Math.min(1,.38+age*12,(1-age)*4.3);
+  drawMolecule(vaporCtx,x,y,14+i%3,clock*.9+i,alpha);
+ }
+}
+function currents(dt,boil){
+ clock+=dt;
+ flow=follow(flow,heating?1:0,dt,heating?.3:1.1);
+ foam=follow(foam,boil?1:0,dt,.55);
+ const hot=clamp((waterT-20)/100,0,1);
+ phase+=dt*(.83+hot*.98)*flow;
+ const moving=flow*(1-.89*foam);
+ glow=dt===0?0:follow(glow,heating?1:0,dt,heating?.085:.065);
+ hotPlate.style.opacity=String(glow);
+ if(glow>0){
+ for(let i=0;i<9;i++){
+  const u=clock*(7+i*.16)+i*2.35;
+  $('jet'+i).setAttribute('transform','translate('+(116+i*16+1.25*Math.sin(u*1.3))+' 208) skewX('+(6*Math.sin(u*.73))+') scale('+(1.75+.16*Math.cos(u*1.2))+' '+((1.22+.25*Math.sin(u)+.085*Math.sin(1.63*u))*glow)+')');
+  $('jet'+i+'o').style.opacity=.83+.14*Math.sin(u+.5);
+  $('jet'+i+'i').style.opacity=.88+.11*Math.cos(u+.8);
+ }
+ }
+ ctx.save();
+ const wave=x=>(1.2*flow+3.1*foam)*(Math.sin(x*.038+clock*3)+.45*Math.sin(x*.074-clock*4));
+ const surface=()=>{ctx.beginPath();for(let x=0;x<=420;x+=4)ctx.lineTo(x,124+wave(x))};
+ surface();ctx.lineTo(420,440);ctx.lineTo(0,440);ctx.closePath();
+ const water=ctx.createLinearGradient(0,120,0,440);
+ water.addColorStop(0,mix([72,206,244],[97,215,243],hot));
+ water.addColorStop(.52,mix([19,154,214],[31,172,221],hot));
+ water.addColorStop(1,mix([10,97,163],[25,111,170],hot));
+ ctx.fillStyle=water;ctx.fill();ctx.clip();
+ if(flow>0){
+  ctx.save();ctx.translate(210,441);ctx.scale(1,.76);
+  const glow=ctx.createRadialGradient(0,0,0,0,0,235);
+  glow.addColorStop(0,'#ffb353');glow.addColorStop(.48,'#ff8b414d');glow.addColorStop(1,'#ff874400');
+  ctx.globalAlpha=flow*(.76+.06*Math.sin(clock*4));ctx.fillStyle=glow;ctx.fillRect(-240,-240,480,250);ctx.restore();
+ }
+ extent=heating?Math.min(1.3,extent+dt*(.65+.35*hot)):flow<.01?0:extent;
+ if(moving>.002)plumes(phase,moving);
+ for(let i=0;i<17;i++){
+  const band=i%4;
+  const x=34+(i*173)%347+Math.sin(phase*1.6+i)*(10+flow*11);
+  const y=159+(i*113)%224+Math.cos(phase*1.2+i*.7)*12;
+  drawMolecule(ctx,x,y,12+band,phase*.6+i,.47);
+ }
+ ctx.restore();surface();ctx.strokeStyle='#dbfcff';ctx.lineWidth=4;ctx.stroke();
+ lastVaporHot=hot;
+ lastVaporSurface=x=>124+wave(x);
+ drawBoilVapor(hot,lastVaporSurface);
+
+ ctx.globalAlpha=1;
+}
+p=101.3;tb=boiling(p);graph();draw();bubbles(0);
+function follow(x,y,dt,tau){
+ const diff=y-x;return Math.abs(diff)<.004?y:x+diff*(1-Math.exp(-dt/tau));
+}
+return dt=>{
+ const old=waterT,moving=p!==goal;
+ if(moving){p=follow(p,goal,dt,.105);tb=boiling(p);graph()}
+ if(target!==null){
+  target=Math.min(target,tb);
+  waterT=follow(waterT,target,dt,.068);
+  if(waterT===target)target=null;
+ }else if(waterT>tb){waterT=Math.max(tb,waterT-4*dt);if(!heating)cooling=true}
+ else if(heating)waterT=Math.min(tb,waterT+3*dt);
+ else if(cooling)waterT=Math.max(20,waterT-dt*(waterT-20)*.012);
+ if(old!==waterT||moving)draw();
+ bubbles(dt)
+};
+function bubbles(dt){
+ const boil=waterT>tb||(heating&&waterT===tb);
+ const near=heating&&!boil&&tb-waterT<10;
+ ctx.clearRect(0,0,420,440);currents(dt,boil);
+ delay-=dt;
+ if((near||boil)&&delay<=0){
+  particles.push({x:32+Math.random()*356,y:430,r:1,v:110+Math.random()*68,max:6+Math.random()*8,phase:Math.random()*6,stop:near?401-21*(10-tb+waterT):0});
+  delay=boil?.057:.20;
+ }
+ for(let i=particles.length-1;i>=0;i--){
+  const a=particles[i];
+  if(!boil&&(!near||a.y<a.stop||!a.stop))a.dying=true;
+  a.r+=dt*(a.dying?-38:a.r<a.max*.6?32:4);
+  if(a.r<=0){particles.splice(i,1);continue}
+  a.y=Math.min(434-a.r,a.y-(a.r>a.max*.45||a.dying?a.v*dt:0));
+  const x=a.x+Math.sin(a.phase+a.y*.043)*6,y=a.y,r=a.r;
+  if(y-r<124){particles.splice(i,1);continue}
+  drawBubble(ctx,x,y,r);
+ }
+}
+})();
+const bench = $('qBench').getContext('2d');
+const latentHeat = 2300; // kJ/kg, rounded value used in the lesson.
+const heatPerSecond = 90; // kJ per screen second in the accelerated demo.
+let suppliedHeat = 0;
+let heaterOn = false;
+let benchTime = 0;
+let activity = 0;
+const bubblesForBench = Array.from({length: 33}, () => ({
+ x: 118 + 124 * Math.random(), phase: Math.random(), speed: .64 + .86 * Math.random(),
+ size: 2 + 3 * Math.random()
+}));
+function setLabReading(id, value){
+ if($(id).textContent !== value) $(id).textContent = value;
+}
+function showBenchReadings(){
+ const evaporatedGrams = suppliedHeat / latentHeat * 1000;
+ const grams = Math.round(evaporatedGrams);
+ const decimal = (n, digits) => n.toFixed(digits).replace('.', ',');
+ setLabReading('qMass', decimal((1000 - grams) / 1000, 3));
+ setLabReading('qSteam', fmt(grams, 0) + ' г');
+ setLabReading('qValue', decimal(suppliedHeat, 1) + ' кДж');
+ const heat = decimal(suppliedHeat, 1);
+ const mass = decimal(evaporatedGrams, 2);
+ setLabReading('qCalc', heat + ' кДж теплоты потрачено на превращение ' + mass + ' г кипящей воды в пар. Расчёт по формуле Q = Lm: 2,3 кДж/г · ' + mass + ' г ≈ ' + heat + ' кДж.');
+}
+function setBenchHeater(on, status){
+ heaterOn = on;
+ $('qRun').setAttribute('aria-pressed', String(on));
+ $('qRun').disabled = suppliedHeat >= latentHeat;
+ setLabReading('qRun', on ? 'Остановить нагрев' : suppliedHeat ? 'Продолжить нагрев' : 'Включить нагрев');
+ setLabReading('qStatus', status);
+}
+function qRender(dt){
+ const c = bench;
+ benchTime += dt;
+ if(heaterOn){
+  suppliedHeat = Math.min(latentHeat, suppliedHeat + heatPerSecond * dt);
+  showBenchReadings();
+  if(suppliedHeat === latentHeat){
+   setBenchHeater(false, 'Вся вода превратилась в пар. Передано 2 300 кДж.');
+   $('qTemp').textContent = '—';
+  }
+ }
+ activity += ((heaterOn ? 1 : 0) - activity) * Math.min(1, dt * 5);
+ const fraction = Math.max(0, 1 - suppliedHeat / latentHeat);
+ const level = 168 - 100 * fraction;
+ c.setTransform(2, 0, 0, 2, 0, 0);
+ c.clearRect(0, 0, 360, 238);
+ const vessel = () => {
+  c.beginPath();c.moveTo(107, 47);c.lineTo(107, 151);
+  c.quadraticCurveTo(107, 168, 126, 168);c.lineTo(234, 168);
+  c.quadraticCurveTo(253, 168, 253, 151);c.lineTo(253, 47);
+ };
+
+ c.save();
+ vessel();c.closePath();c.clip();
+ const glass = c.createLinearGradient(106,0,254,0);
+ glass.addColorStop(0,'#629cb99c');glass.addColorStop(.12,'#fcffffe6');
+ glass.addColorStop(.32,'#d7f0fa40');glass.addColorStop(.81,'#d3eefb40');glass.addColorStop(1,'#548aa2a6');
+ c.fillStyle = glass;c.fillRect(107,47,146,122);
+ if(fraction > 0){
+  const water = c.createLinearGradient(0,level,0,169);
+  water.addColorStop(0,'#64def4');water.addColorStop(.34,'#22addd');water.addColorStop(1,'#0e72b8');
+  c.beginPath();
+  for(let x = 106; x <= 254; x += 2){
+   c.lineTo(x, level + Math.sin(x * .22 + benchTime * 6) * activity * Math.min(1.5, 28 * fraction));
+  }
+  c.lineTo(254,169);c.lineTo(106,169);c.closePath();c.fillStyle = water;c.fill();c.clip();
+  for(let i=0;i<14;i++){
+   const x=118+(i*37)%120+Math.sin(benchTime*.95+i)*3;
+   const y=level+((166-level)*((i*71)%97)/100)+Math.cos(benchTime+i)*2;
+   drawMolecule(c,x,y,5,benchTime*.41+i,.52);
+  }
+  c.save();
+  c.globalAlpha=activity*.78;
+  for(const bubble of bubblesForBench){
+   const z = (bubble.phase + benchTime * bubble.speed) % 1;
+   const radius = bubble.size * Math.min(1, z * 9, (1-z)*12, fraction*9);
+   if(radius>.3)drawBubble(c,bubble.x+3*Math.sin(z*7+bubble.phase),166-(166-level)*z,radius);
+  }
+  c.restore();
+ }
+ c.restore();
+ if(fraction>0&&activity>0){
+  for(let i=0;i<19;i++){
+   const age=(benchTime*(.27+i%3*.045)+i*.618)%1;
+   const startX=120+i*31%121;
+   const surface=level+Math.sin(startX*.22+benchTime*6)*activity*Math.min(1.5,28*fraction);
+   const y=surface-4+(8-surface+4)*age;
+   const x=startX+Math.sin(age*5+i)*(6+Math.max(0,47-y)*.34);
+   drawMolecule(c,x,y,5.9+i%3*.45,age*2+i,activity*Math.min(1,.38+age*12,(1-age)*4));
+  }
+ }
+ vessel();c.strokeStyle='#78a7bc';c.lineWidth=2.4;c.stroke();
+ c.beginPath();c.ellipse(180,46,73,4,0,0,2*Math.PI);
+ c.strokeStyle='#7faec3';c.lineWidth=1.5;c.stroke();
+ c.beginPath();c.ellipse(180,45,72,3,0,0,Math.PI);
+ c.strokeStyle='#f0fbff';c.stroke();
+ c.beginPath();c.moveTo(112,54);c.lineTo(112,150);c.quadraticCurveTo(112,162,127,162);
+ c.lineTo(233,162);c.quadraticCurveTo(248,162,248,150);c.lineTo(248,56);
+ c.strokeStyle='#edfbffab';c.lineWidth=1.5;c.stroke();
+ const scaleBody=c.createLinearGradient(0,170,0,233);
+ scaleBody.addColorStop(0,'#eef7fa');scaleBody.addColorStop(.4,'#a2bdce');scaleBody.addColorStop(1,'#779eaf');
+ c.fillStyle=scaleBody;c.beginPath();c.roundRect(75,177,210,56,8);c.fill();
+ c.strokeStyle='#6b8fa6';c.lineWidth=1;c.stroke();
+ c.fillStyle='#6e91a4';c.fillRect(88,168,184,9);
+ c.fillStyle='#effaf7';c.fillRect(112,191,136,36);
+ c.strokeStyle='#83a8b4';c.strokeRect(112,191,136,36);
+ c.fillStyle = heaterOn ? '#ffb05b' : '#688292';
+ c.fillRect(98,175,164,3);
+}
+$('qRun').onclick = () => {
+ if(!heaterOn && paused) $('pauseBtn').click();
+ setBenchHeater(!heaterOn, heaterOn ? 'Нагрев остановлен. Можно записать показания.' : 'Вода кипит. Масса уменьшается, температура держится на 100 °C.');
+};
+$('qReset').onclick = () => {
+ suppliedHeat = benchTime = activity = 0;
+ $('qTemp').textContent = '100 °C';
+ setBenchHeater(false, 'Вода готова к кипению.');
+ showBenchReadings();
+ qRender(0);
+};
+showBenchReadings();
+qRender(0);
+let page=0,index=0,score=0,locked=false,elapsed=0,missed=[];
+const panels=['evap','boilingPage','energyPage','review'],tabs=Array.from($('steps').children);
+function go(n){
+ page=n;
+ panels.forEach((id,i)=>{$(id).hidden=i!==n;tabs[i].setAttribute('aria-current',i===n?'step':'false')});
+ $('progress').style.width=25*(n+1)+'%';
+ $('back').disabled=!n;$('forward').hidden=n===3;
+ $('forward').textContent=n===2?'Закрепление →':'Далее →';
+ window.scrollTo(0,0);
+}
+tabs.forEach((b,i)=>b.onclick=()=>go(i));
+$('back').onclick=()=>go(page-1);$('forward').onclick=()=>go(page+1);
+const questions=[
+['Что называют испарением?', ['Переход жидкости в пар с её поверхности','Переход пара в жидкость','Образование пузырьков пара по всему объёму жидкости','Переход жидкости в твёрдое состояние'],'При испарении молекулы покидают жидкость с её поверхности.',0],
+['Что называют конденсацией?', ['Переход пара в жидкость','Переход жидкости в пар','Переход жидкости в лёд','Переход льда в жидкость'],'При конденсации из пара образуются капли жидкости. При этом выделяется теплота.',0],
+['Какой признак отличает кипение от испарения с поверхности?', ['Пузырьки пара образуются по всему объёму жидкости','Пар образуется только на поверхности жидкости','Пар превращается в капли на холодной поверхности','Жидкость обязательно нагревается во время процесса'],'При кипении пар образуется и внутри жидкости. При постоянном давлении температура чистой кипящей жидкости не меняется.',1],
+['Вода кипит при 100 °C. Что произойдёт, если повысить давление до 205 кПа и сохранить температуру воды?', ['Кипение прекратится','Кипение усилится','Кипение продолжится без изменений','Вся вода сразу превратится в пар'],'При 205 кПа вода закипает примерно при 121 °C. При 100 °C пузырьки пара схлопываются, а испарение с поверхности продолжается.',1],
+['Что показывает удельная теплота парообразования L?', ['Сколько теплоты нужно, чтобы превратить в пар 1 кг жидкости при температуре кипения','Сколько теплоты нужно, чтобы нагреть 1 кг жидкости на 1 °C','При какой температуре кипит жидкость','Сколько пара образуется из 1 л воды за минуту'],'Для воды при 100 °C L ≈ 2,3 · 10⁶ Дж/кг. Столько теплоты нужно для превращения 1 кг кипящей воды в пар.',2],
+['По какой формуле находят теплоту, необходимую для превращения кипящей воды в пар?', ['Q = L · m','Q = L / m','Q = m / L','Q = L + m'],'Удельную теплоту парообразования умножают на массу воды, которая превращается в пар.',2],
+['Было 500 г кипящей воды. После опыта осталось 350 г. Какое m нужно подставить в Q = Lm, чтобы узнать, сколько теплоты ушло на парообразование?', ['0,150 кг','0,350 кг','0,500 кг','150 кг'],'В пар превратилось 500 − 350 = 150 г, или 0,150 кг. Именно на превращение этой массы воды ушла рассчитанная теплота.',2]
+];
+function showQ(){
+ locked=false;elapsed=0;
+ const q=questions[index];
+ $('count').textContent='Вопрос '+(index+1)+' из '+questions.length;
+ $('question').textContent=q[0];$('opts').textContent='';$('result').textContent='';
+ $('explain').textContent='';$('advance').hidden=$('replay').hidden=true;
+ $('experiment').hidden=index!==3;if(index===3)experiment(0);
+ const order=[0,1,2,3];
+ for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ order.forEach((v,i)=>{
+ const b=document.createElement('button');b.textContent=q[1][v];
+ b.onclick=()=>{
+ if(locked)return;if(index===3&&paused)$('pauseBtn').click();locked=true;elapsed=0;
+ if(v===0)score++;else{missed.push(index);b.classList.add('bad')}
+ Array.from($('opts').children).forEach((el,k)=>{el.disabled=true;if(order[k]===0){el.classList.add('good');el.textContent='✓ '+el.textContent}});
+ $('explain').textContent=(v===0?'Верно. ':'Неверно. ')+q[2];
+ $('advance').hidden=false;$('advance').textContent=index===questions.length-1?'Показать результат':'Следующий вопрос';
+ $('replay').hidden=index!==3;
+ };
+ $('opts').appendChild(b);
+ });
+}
+$('replay').onclick=()=>{elapsed=0;if(paused)$('pauseBtn').click()};
+$('advance').onclick=()=>{
+ if(++index<questions.length){showQ();window.scrollTo(0,0);return}
+ if(index>questions.length){index=score=0;missed=[];showQ();window.scrollTo(0,0);return}
+ $('count').textContent='Самопроверка завершена';$('question').textContent='Верных ответов — '+score+' из '+questions.length;
+ $('opts').textContent='';$('explain').textContent=missed.length?'Что стоит повторить':'Все ответы верны.';
+ const ul=document.createElement('ul');
+ for(const k of missed){const q=questions[k],li=document.createElement('li'),b=document.createElement('button');b.textContent=['Испарение','Конденсация','Определение кипения','Кипение и давление','Удельная теплота парообразования','Формула парообразования','Масса в формуле'][k]+' →';b.onclick=()=>go(q[3]);li.append(b);ul.append(li)}
+ $('result').append(ul);$('advance').textContent='Пройти ещё раз';window.scrollTo(0,0)
+};
+let bubbleTime=0;
+function experiment(dt){
+ if(locked)elapsed+=dt;
+ bubbleTime+=dt;
+ const c=$('experiment').getContext('2d'),u=clamp((elapsed-.55)/1.3,0,1),f=u*u*(3-2*u);
+ c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,400,122);
+ const grad=c.createLinearGradient(0,38,0,110);grad.addColorStop(0,'#6adbf4');grad.addColorStop(1,'#1685c3');
+ c.fillStyle=grad;c.fillRect(18,39,144,68);c.strokeStyle='#68a0bc';c.lineWidth=3;c.beginPath();c.moveTo(17,19);c.lineTo(17,108);c.lineTo(163,108);c.lineTo(163,19);c.stroke();
+ c.lineWidth=1.5;
+ for(let j=0;j<20;j++){
+ const z=(bubbleTime*(.42+.05*(j%5))+j*.618)%1,r=(3+j%4)*Math.min(z*6,(1-z)*9,1)*Math.max(0,1-3*f);
+ if(r<.35)continue;drawBubble(c,28+j*47%124,103-62*z,r);
+ }
+ for(let j=0;j<7;j++){
+  const age=(bubbleTime*.42+j*.618)%1;
+  drawMolecule(c,32+j*31%114+5*Math.sin(age*3+j),37-age*27,5.7,j+age*2,(1-age)*.7);
+ }
+ c.font='bold '+17*fontScale()+'px Arial';c.fillStyle='#953d16';c.fillText('Вода  100 °C',183,35,206);
+ c.fillStyle='#136b96';c.fillText((101.3+103.7*f).toFixed(1).replace('.',',')+' кПа',183,64,206);
+ c.fillStyle='#126257';c.font=15*fontScale()+'px Arial';c.fillText(f===0?'Вода кипит':f<1?'Давление растёт':'Кипение прекратилось',183,94,206)
+}
+function switchReview(practice){
+ $('test').hidden=practice;$('tasks').hidden=!practice;
+ $('theoryTab').setAttribute('aria-pressed',String(!practice));
+ $('practiceTab').setAttribute('aria-pressed',String(practice));
+}
+$('theoryTab').onclick=()=>switchReview(false);
+$('practiceTab').onclick=()=>switchReview(true);
+go(0);showQ();
+let last=0;function frame(ts){let dt=last?Math.min(.045,(ts-last)/1000):0;last=ts;if(!paused){if(page===0)evTick(dt);else if(page===1)boilRender(dt);else if(page===2)qRender(dt);else if(index===3&&!$("test").hidden)experiment(dt)}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+})();</script></body></html>
